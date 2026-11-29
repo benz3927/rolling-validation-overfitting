@@ -38,13 +38,13 @@ python3 robustness/summarize.py
 
 ## Interpretation and remaining work
 
-These simulations support improved pairwise selection over the tested sample sizes, not a proof of asymptotic consistency. A separate draft proof for uncapped projection estimators on a bounded orthonormal basis is in `theory/consistency_proof.pdf` (3 pages). It was written with AI assistance and has not yet been checked independently. Every candidate is capped at 400 and eventually the sequences coincide. The observed cancellation is modest over this range; its asymptotic order remains open.
+These simulations support improved pairwise selection over the tested sample sizes, not a proof of asymptotic consistency. A separate draft proof for uncapped projection estimators on a bounded orthonormal basis is in `theory/consistency_proof.pdf`. It was written with AI assistance and has not yet been checked independently. Every candidate is capped at 400 and eventually the sequences coincide. The observed cancellation is modest over this range; its asymptotic order remains open.
 
 Status and remaining work:
 
 - Complete the personal AI-use reflections in the blog using your actual experience.
 - Done (Nov 19): larger cutoff, log-adjusted truth, and s = 2. Over the tested range, cancellation was modest and roughly constant (variance ratio 0.53 to 0.81), and the noise grew more slowly than the signal in all settings. For s = 2, the expected cumulative wRV score (ξ = 1) favors the overfitting sequence until n ≈ 9,840. The current-risk ranking switches 16 times before about 32,800 points, because the optimal model size ceil(m^(1/5)) grows only at exact fifth powers.
-- Done: exact finite-model Var(ΔB) and Cov(ΔB, ΔC), checked against 10,000 trajectories. Still open: turning them into asymptotic bounds.
+- Done: exact finite-model Var(ΔB) and Cov(ΔB, ΔC), checked against 10,000 trajectories. A separate direct asymptotic bound is now given in the draft proof; the exact finite-model covariance does not itself prove consistency.
 
 The independent paired-C check gives simulated/exact standard-deviation ratios of approximately 0.96–1.08 at the first and last checkpoints across the three weights. These are Monte Carlo comparisons, not a formal acceptance threshold.
 
@@ -66,3 +66,11 @@ python3 check_BC_covariance.py robustness/validation_n3000.json.gz
 ## Model-size rounding
 
 `sizes()` in `wrv_sim.py` returns the smallest integer ≥ m^a. Values within 1e-9 of an integer count as that integer, so exact powers such as 32768^0.2 = 8 are not rounded up to 9. All results were regenerated after this fix with `robustness/rerun_everything.sh` (about 40 minutes). Reported numbers changed by at most 0.005.
+
+## Source-assumption revision (November 29, 2026)
+
+The draft theorem now retains Zhang–Lei Assumption 4.2 at the overfitting risk rate, instead of adding a positive lower bound on noise variance. The smaller candidate has mean risk of strictly lower order, which supplies the signal gap. The remaining concentration argument is unchanged. This is a result for a fixed model, with model-dependent constants and separation onset.
+
+A noiseless constant-truth example satisfies the retained risk-scale condition, showing that a positive noise-variance lower bound is not necessary. `python3 check_source_separation.py` checks this example using exact integer model sizes. The updated theorem remains a draft awaiting expert review. Novelty-check scope and unresolved access limitations are recorded in `theory/literature_check.json`.
+
+For the standard paired trigonometric basis and uniform X, the revised proof additionally shows that the source lower-risk condition is automatic whenever E[Y²]>0. The pair-variance identity includes the subtraction of both squared coefficients; summing gives average coefficient variance tending to E[Y²]. The stated derivation uses the standard paired ordering; it does not establish automatic separation for general bounded orthonormal systems.

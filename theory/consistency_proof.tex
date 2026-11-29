@@ -18,14 +18,14 @@
 \begin{document}
 \maketitle
 
-\noindent\textbf{Summary.} Zhang and Lei (2025, Section 6.1) show that weighted rolling validation (wRV) rejects an underfitting projection estimator, and leave open whether it rejects a consistent \emph{overfitting} one, where their stability condition holds only with equality. We show that it does. The proof bounds each fluctuation term directly from the explicit form of the estimator. No cancellation between terms is needed.
+\noindent\textbf{Summary.} Zhang and Lei (2025, Section 6.1) show that weighted rolling validation (wRV) rejects an underfitting projection estimator, and leave open whether it rejects a consistent \emph{overfitting} one, where their stability condition holds only with equality. We show that it does. The proof bounds each fluctuation term directly from the explicit form of the estimator. We retain the source mean-risk lower-rate assumption instead of imposing a noise-variance lower bound. No cancellation between terms is needed.
 
 \section{Setting and result}
 
 Observe i.i.d.\ pairs $(X_t,Y_t)$ with $Y=f_0(X)+\varepsilon$ and $\E[\varepsilon\mid X]=0$. Let $(\phi_j)_{j\ge0}$ be orthonormal in $L^2(P_X)$ with $\sup_j\|\phi_j\|_\infty\le K$, and let $\theta_j=\E[f_0(X)\phi_j(X)]$. (Example: the trigonometric basis with $X\sim\mathrm{Uniform}[0,1]$, $K=\sqrt2$.) Assume:
 \begin{itemize}\itemsep0pt
 \item[(A1)] $|Y|\le M$ almost surely;
-\item[(A2)] $\Var(\varepsilon\mid X)\ge\sigma^2>0$ almost surely;
+\item[(A2)] The overfitting sequence has the source risk scale: $L_h:=\liminf_{m\to\infty}m^{1-\alpha}\E\|\hat f^h_m-f_0\|^2>0$. This is Zhang--Lei Assumption 4.2 at $a_h=1-\alpha$; it is not a lower bound on noise variance.
 \item[(A3)] $f_0=\sum_j\theta_j\phi_j$ with $\sum_j j^{2s}\theta_j^2\le R^2$ for some $s>1/2$.
 \end{itemize}
 After $m$ observations, $\hat\theta_{j,m}=\frac1m\sum_{t\le m}Y_t\phi_j(X_t)$. Candidate $g$ uses $J_g(m)=\lceil m^\beta\rceil$ terms and candidate $h$ uses $J_h(m)=\lceil m^\alpha\rceil$ terms: $\hat f_m=\sum_{j<J(m)}\hat\theta_{j,m}\phi_j$. For $\xi\ge0$ and weights $w_i=i^\xi$,
@@ -44,11 +44,12 @@ For the rate-optimal $\beta=1/(2s+1)$, the condition $2s\beta+\alpha>1$ is the s
 
 \section{Proof}
 
-$C$ is a constant that depends only on $(K,M,\sigma,R,s,\alpha,\beta,\xi,n_0)$ and may change between lines. It is enough to prove the bound for $n\ge n_*$, where $n_*$ depends on the same constants; for smaller $n$, enlarge $C$ until the right side is at least 1. Note $K\ge1$, and $|f_0|\le M$ because $f_0=\E[Y\mid X]$, so $|\varepsilon|\le2M$. Throughout, $m=i-1$ is the training size at step $i$, and $\|\cdot\|$ is the $L^2(P_X)$ norm.
+$C$ denotes a finite constant, independent of $n$, that may change between lines. Constants and the eventual onset may depend on the fixed distribution, basis, exponents, burn-in and the risk-scale condition (A2). This is a pointwise-in-model result, not a uniform finite-sample guarantee over all models satisfying a liminf condition. It is enough to prove the bound for $n\ge n_*$; for smaller $n$, enlarge $C$ until the right side is at least 1. Note $K\ge1$, and $|f_0|\le M$ because $f_0=\E[Y\mid X]$, so $|\varepsilon|\le2M$. Throughout, $m=i-1$ is the training size at step $i$, and $\|\cdot\|$ is the $L^2(P_X)$ norm.
 
 \paragraph{Notation.} Let $Z_{j,t}=Y_t\phi_j(X_t)-\theta_j$ and $\delta_{j,m}=\hat\theta_{j,m}-\theta_j=\frac1m\sum_{t\le m}Z_{j,t}$. The $Z_{j,t}$ are i.i.d.\ in $t$, have mean zero, and $|Z_{j,t}|\le2KM$. Let $V_j=\E Z_j^2$, $\Sigma_{jl}=\E Z_jZ_l$, $Q_{jl}=\E Z_j^2Z_l^2$. Let $I_m=\{J_g(m),\dots,J_h(m)-1\}$ be the extra coefficients used by $h$; $|I_m|\le m^\alpha$, $|I_m|\ge m^\alpha/2$ for large $m$, and $0\notin I_m$ because $J_g(m)\ge1$. Three facts:
 \begin{itemize}\itemsep1pt
-\item[(F1)] $\sigma^2\le V_j\le M^2$. \emph{Proof:} $V_j=\E[Y^2\phi_j^2]-\theta_j^2$, and $\E[Y^2\mid X]\ge f_0^2+\sigma^2$, so $V_j\ge\sigma^2+\E[f_0^2\phi_j^2]-(\E f_0\phi_j)^2\ge\sigma^2$ by Cauchy--Schwarz.
+\item[(F1)] $0\le V_j\le M^2$, because $V_j=\E[Y^2\phi_j^2]-\theta_j^2\le M^2\E\phi_j^2=M^2$. Hence for $J(m)=\lceil m^\gamma\rceil$,
+$\E\|\hat f_m-f_0\|^2=m^{-1}\sum_{j<J(m)}V_j+\sum_{j\ge J(m)}\theta_j^2\le C(m^{\gamma-1}+m^{-2s\gamma})$.
 \item[(F2)] $\sum_l\Sigma_{jl}^2\le4M^4$ for every $j$. \emph{Proof:} with $q(x)=\E[Y^2\mid X=x]\le M^2$, $\Sigma_{jl}=\langle q\phi_j,\phi_l\rangle-\theta_j\theta_l$. Bessel's inequality gives $\sum_l\Sigma_{jl}^2\le2\|q\phi_j\|^2+2\theta_j^2\|f_0\|^2\le4M^4$.
 \item[(F3)] If $u=\sum_{j\in I}c_j\phi_j$ with fixed $c_j$ (or $c_j$ fixed given $\mathcal F_m$, with $X$ a new point) then $\|u\|_\infty^2\le K^2|I|\sum c_j^2$, so $\E u(X)^4\le K^2|I|\bigl(\sum_{j\in I}c_j^2\bigr)^2$. Also, for $J\ge1$, the bias $b_J=\sum_{j\ge J}\theta_j\phi_j$ satisfies $\|b_J\|^2\le R^2J^{-2s}$ and $\|b_J\|_\infty\le K\sum_{j\ge J}|\theta_j|\le KR\bigl(\sum_{j\ge J}j^{-2s}\bigr)^{1/2}\le CJ^{1/2-s}$ (Cauchy--Schwarz; this uses $s>1/2$). So $\E b_J(X)^4\le\|b_J\|_\infty^2\|b_J\|^2\le CJ^{1-4s}$.
 \end{itemize}
@@ -66,12 +67,16 @@ $S_n$ is a number, and $B_n,\mathcal M_n$ have mean zero. If $S_n>0$, Chebyshev'
 \Pr\bigl(\RV_n(h)\le\RV_n(g)\bigr)\le\frac{2\Var(B_n)+2\Var(\mathcal M_n)}{S_n^2}.
 \end{equation}
 
-\paragraph{Step 1: the signal, $S_n\ge c\,n^{\xi+\alpha}$.} By orthonormality $r_m=\sum_{j<J(m)}\delta_{j,m}^2+\sum_{j\ge J(m)}\theta_j^2$, so
+\paragraph{Step 1: the signal, $S_n\ge c\,n^{\xi+\alpha}$.} By orthonormality,
 \[
-D_m=\sum_{j\in I_m}(\delta_{j,m}^2-\theta_j^2),\qquad
-\E D_m=\sum_{j\in I_m}\Bigl(\frac{V_j}{m}-\theta_j^2\Bigr)\ge\frac{\sigma^2|I_m|}{m}-R^2m^{-2s\beta}\ge\frac{\sigma^2}{4}m^{\alpha-1}
+r_m=\sum_{j<J(m)}\delta_{j,m}^2+\sum_{j\ge J(m)}\theta_j^2,
+\qquad D_m=\sum_{j\in I_m}(\delta_{j,m}^2-\theta_j^2).
 \]
-for $m\ge m_*$, using (F1) and $-2s\beta<\alpha-1$. The finitely many earlier steps change $S_n$ by at most a constant. Summing, $S_n\ge c\,n^{\xi+\alpha}$ for large $n$.
+By (F1), $\E r^g_m\le C(m^{\beta-1}+m^{-2s\beta})=o(m^{\alpha-1})$, using $\beta<\alpha$ and $2s\beta+\alpha>1$. Meanwhile (A2) gives $\E r^h_m\ge (L_h/2)m^{\alpha-1}$ eventually. Thus, for all sufficiently large $m$,
+\[
+\E D_m=\E r^h_m-\E r^g_m\ge (L_h/4)m^{\alpha-1}.
+\]
+The finitely many earlier terms contribute a constant to $S_n$. Summing the eventual lower bound yields $S_n\ge c n^{\xi+\alpha}$. This is the only step requiring a risk lower bound; Steps 2--3 use only upper bounds.
 
 \paragraph{Step 2: the term $B_n$, $\sd(B_n)\le C\,n^{\xi+\alpha/2}$.} $D_m-\E D_m=\sum_{j\in I_m}(\delta_{j,m}^2-\E\delta_{j,m}^2)$. For an i.i.d.\ sum, expanding the fourth moment gives
 \[
@@ -104,15 +109,27 @@ Hence $\E\Delta_i^2\le C(m^{3\alpha-2}+m^{\alpha-1})$. Multiply by $w_i^2=i^{2\x
 \Pr\bigl(\RV_n(h)\le\RV_n(g)\bigr)\le C\,\frac{n^{2\xi+\alpha}+n^{2\xi+3\alpha-1}+\log n}{n^{2\xi+2\alpha}}\le C\bigl(n^{-\alpha}+n^{-(1-\alpha)}\bigr).\qquad\qed
 \]
 
+\clearpage
 \section{Remarks}
 
-\textbf{Why no cancellation is needed.} The signal grows like $n^{\xi+\alpha}$. The fluctuations $B_n$ and $\mathcal M_n$ are at most of order $n^{\xi+\alpha/2}$ (and $n^{\xi+(3\alpha-1)/2}$ when $\alpha>1/2$). The reason is Step 2: the conditional risk of a projection estimator is a sum of squared sample means, so it concentrates at scale $m^{\alpha/2-1}$, a factor $m^{-\alpha/2}$ below its mean. A general perturb-one stability bound does not see this. In simulation, $B_n$ is negatively correlated (about $-0.3$) with the noise part of $\mathcal M_n$. This only improves constants.
+\textbf{Why no cancellation is needed.} The signal grows like $n^{\xi+\alpha}$. The fluctuations $B_n$ and $\mathcal M_n$ are at most of order $n^{\xi+\alpha/2}$ (and $n^{\xi+(3\alpha-1)/2}$ when $\alpha>1/2$). The reason is Step 2: the conditional risk of a projection estimator is a sum of squared sample means, so it concentrates at scale $m^{\alpha/2-1}$, a factor $m^{-\alpha/2}$ below its mean. A general perturb-one stability bound does not see this. In simulation, $B_n$ is negatively correlated (about $-0.3$) with the noise part of $\mathcal M_n$. The proof does not use this covariance and makes no claim about its asymptotic order.
 
-\textbf{Role of the assumptions.} (A2) makes the overfitting sequence strictly worse. The condition $2s\beta+\alpha>1$ says the bias of $g$ is smaller than the extra variance of $h$. Bounded $Y$, a bounded orthonormal basis, sample-average coefficients and a Sobolev ellipsoid are the setting of Zhang and Lei's projection-estimator example (they take $s\ge1$). (A2) is an added assumption. Zhang and Lei conjecture that cancellations among the terms of their decomposition explain why wRV works here; the proof above reaches the same conclusion without cancellation.
+\textbf{Source assumptions and scope.} Zhang--Lei Assumption 4.2 at $a_h=1-\alpha$ is exactly (A2), with a positive finite liminf. Finiteness follows here from (F1) because $(2s+1)\alpha>1$. The superior-risk upper rate required by Assumption 4.3 follows from (F1); at $\beta=1/(2s+1)$ it is $O(m^{-2s/(2s+1)})=o(m^{\alpha-1})$. Their source setting also declares fourth-moment conditions. This proof does not need to assume their full fourth-moment rate: Step 3 establishes the weaker bounds sufficient for this comparison. We do not assume the strict stability inequality that is precisely at issue. Bounded outcomes, a uniformly bounded orthonormal basis, and the source Sobolev condition with $s\ge1$ are covered by our $s>1/2$ setting.
 
-\textbf{Numerical check.} For $s=1$, $\beta=1/3$, $\alpha=0.4$, $\xi=1$, exact finite-model formulas give log-log slopes of $\sd(B_n)$ falling from 1.29 to 1.24 between $n=3\times10^3$ and $10^6$ (theory: at most 1.2), and the fluctuation-to-signal ratio falling from 2.7 to 0.33. The approach to the limit is slow: in this model the Step 1 bound holds only from $m\approx5{,}800$ on. The theorem is asymptotic, with large constants.
+\textbf{Trigonometric corollary: automatic risk separation.} For $X\sim\mathrm{Uniform}[0,1]$, use the standard order $\phi_0=1$, $\phi_{2k-1}=\sqrt2\cos(2\pi kx)$, $\phi_{2k}=\sqrt2\sin(2\pi kx)$. Set $q=\E Y^2$. The exact identity is
+\[
+V_{2k-1}+V_{2k}=2q-\theta_{2k-1}^2-\theta_{2k}^2.
+\]
+For a prefix of $J$ terms, pair all complete frequencies; at most one bounded term is unpaired. Bessel's inequality gives $\sum_j\theta_j^2\le\E f_0(X)^2\le q$. Consequently,
+\[
+\sum_{j<J}V_j=Jq+O(1),\qquad
+m^{1-\alpha}\E r^h_m=q+O(m^{-\alpha})+O(m^{1-(2s+1)\alpha})\longrightarrow q,
+\]
+where $(2s+1)\alpha>1$ follows from the theorem's exponent conditions. Thus (A2) holds automatically whenever $\Pr(Y\ne0)>0$, without any positive-noise assumption. For instance, $Y=f_0(X)=1$ is noiseless but has $\E r^h_m=(\lceil m^\alpha\rceil-1)/m$ and $L_h=1$. If $Y=0$ almost surely, every fit and score is identical, so strict preference for a designated candidate cannot be guaranteed. This automatic-separation corollary uses the stated trigonometric order, not an arbitrary bounded orthonormal basis.
 
-\textbf{Status.} This draft has not been checked by another person (an independent AI review and numerical tests of each step found no errors), and the literature search is partial: Zhang and Lei (2025) and Lei (2025) do not contain this result, but later work citing them has not been searched. It covers projection estimators only, not every estimator covered by Zhang and Lei's general theorem.
+\textbf{Numerical checks.} Exact finite-model variance checks and simulations are reported in the blog. They support the calculations but do not establish an uncapped limit; the theorem is asymptotic with model-dependent constants.
+
+\textbf{Status.} Draft revised November 29, 2026. AI review and finite-model checks are not formal verification or independent expert certification. The proof now retains the source risk lower-rate assumption rather than adding a positive-noise condition. It concerns the stated batch-projection comparison, not arbitrary boundary estimators. A targeted literature check found no matching resolution; search coverage and candidate sources are recorded in \texttt{theory/literature\_check.json}. Novelty remains unconfirmed.
 
 \medskip\noindent\textbf{References.}
 T.~Zhang and J.~Lei (2025). Online estimation with rolling validation: adaptive nonparametric estimation with streaming data. \emph{Annals of Statistics} 53(6), 2702--2727.

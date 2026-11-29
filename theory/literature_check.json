@@ -1,0 +1,90 @@
+{
+  "checked_on": "2026-11-29",
+  "target": "Original wRV selector; bounded orthonormal batch-projection sequences, rate-optimal versus alpha-overfitting, with source expected-risk separation",
+  "conclusion": "No matching resolution found in the inspected sources. Novelty not established.",
+  "queries": [
+    "\"rolling validation\" \"overfitting\" \"projection\" consistency",
+    "\"2310.12140\" \"cited by\" 2026",
+    "\"weighted rolling validation\" consistency series estimators boundary",
+    "\"rolling validation\" \"over-fitting\" proof",
+    "\"weighted rolling validation\" \"boundary\"",
+    "\"Online estimation with rolling validation\" \"2026\"",
+    "Quan Long 2026 online smoothing validation"
+  ],
+  "primary_sources": [
+    {
+      "url": "https://arxiv.org/html/2310.12140v4",
+      "reviewed": "Assumptions 4.1-4.5; Theorem 4.1; Section 6.1 and equation (23)",
+      "finding": "Assumption 4.2 gives positive expected-risk liminf. Section 6.1 retains strict stability condition; overfitting comparison reaches equality."
+    },
+    {
+      "url": "https://arxiv.org/html/2505.23592v3",
+      "reviewed": "Section 3.3/3.4; Proposition 6.13 and batch truncated series example in Section 6.4",
+      "finding": "Relevant stability-based conditions do not remove the stated projection comparison boundary."
+    },
+    {
+      "url": "https://arxiv.org/html/2610.37189",
+      "reviewed": "Section 2.4, overview of Section 3, and references",
+      "finding": "Adapts wRV for functional-SGD step-size selection. No theorem resolving the scalar batch-projection boundary located."
+    },
+    {
+      "url": "https://arxiv.org/html/2611.20904",
+      "reviewed": "Abstract, theoretical-results overview, rolling-validation citations and references",
+      "finding": "Dynamic spline estimation consistency; rolling validation cited as related work. Does not present the target projection-selection result in inspected material."
+    },
+    {
+      "url": "https://arxiv.org/html/2401.00691",
+      "reviewed": "Main-results overview, tuning discussion in Section 4, rolling-validation references",
+      "finding": "Functional SGD estimation/oracle theory, not the target wRV pairwise boundary proof."
+    },
+    {
+      "url": "https://link.springer.com/article/10.1007/s00180-026-01756-0",
+      "reviewed": "Publisher abstract and bibliographic preview ONLY",
+      "finding": "Related dynamic candidate tuning; full text subscription-only in available preview. Cannot rule out relevant theorem without full-text review."
+    },
+    {
+      "url": "https://www.stat.cmu.edu/~jinglei/pub.shtml",
+      "reviewed": "Author publication list",
+      "finding": "Supplementary discovery source; no matching resolution identified from list."
+    }
+  ],
+  "forward_citation_index": {
+    "record": "https://openalex.org/W7116890271",
+    "api_query": "https://api.openalex.org/works?filter=cites:W7116890271&per-page=100",
+    "reported_count": 5,
+    "works": [
+      {
+        "title": "A Modern Theory of Cross-validation Through the Lens of Stability",
+        "doi": "https://doi.org/10.1561/3600000005",
+        "id": "https://openalex.org/W4416864397"
+      },
+      {
+        "title": "LightGBM outperforms other machine learning techniques in predicting graft failure after liver transplantation: Creation of a predictive model through large\u2010scale analysis",
+        "doi": "https://doi.org/10.1111/ctr.15316",
+        "id": "https://openalex.org/W4394762760"
+      },
+      {
+        "title": "Stochastic Gradient Descent for Nonparametric Additive Regression",
+        "doi": "https://doi.org/10.48550/arxiv.2401.00691",
+        "id": "https://openalex.org/W4390529275"
+      },
+      {
+        "title": "Estimation and Inference for One-pass Streaming Function-on-Function Regression",
+        "doi": "https://doi.org/10.48550/arxiv.2610.37189",
+        "id": "https://openalex.org/W7224127471"
+      },
+      {
+        "title": "Renewable Estimation for Generalized Nonparametric Regression with Dynamic Spline Bases and Likelihood Pullback",
+        "doi": "https://doi.org/10.48550/arxiv.2611.20904",
+        "id": "https://openalex.org/W7235349715"
+      }
+    ]
+  },
+  "limitations": [
+    "Keyword searches and citation indices can miss work, including preprint/journal record splits.",
+    "Indexed citing works were screened for relevance; the clinical-prediction item was not examined in full.",
+    "One related 2026 paper was available only as a publisher preview.",
+    "Supplementary materials and every theorem in every citing work were not exhaustively reviewed.",
+    "No author/expert correspondence or independent human verification has occurred."
+  ]
+}

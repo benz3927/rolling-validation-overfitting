@@ -121,7 +121,7 @@
 Zhang and Lei’s general stability theorem leaves a natural projection-estimator case unresolved.
 We investigate it through simulations, exact variance calculations, and a direct proof.
 Selection improves over the tested sample sizes, and error terms partly cancel.
-Our draft proof establishes consistency for bounded projection estimators under a positive noise-variance condition, without using cancellation.
+Our draft proof establishes consistency for bounded projection estimators under the source expected-risk separation condition, without using cancellation.
 The result is specific to this setting; its novelty remains under review.</p>
 </section>
 
@@ -257,18 +257,21 @@ Thus “rate-optimal” does not mean best at every finite sample size. Current 
 Our proof instead uses the projection estimator’s squared-coefficient structure to bound B directly. The original stability exponent is unchanged.</p>
 <div class="callout"><span class="ctitle">Theorem — Projection-estimator consistency (draft)</span>
 <p>Observe i.i.d. pairs \(Y=f_0(X)+\varepsilon\), with \(\mathbb E[\varepsilon\mid X]=0\).
-Assume \(|Y|\le M\), \(\operatorname{Var}(\varepsilon\mid X)\ge\sigma^2&gt;0\), and a uniformly bounded orthonormal basis in \(L^2(P_X)\),
+Assume \(|Y|\le M\) and a uniformly bounded orthonormal basis in \(L^2(P_X)\),
 with \(f_0=\sum_j\theta_j\phi_j\) and \(\sum_jj^{2s}\theta_j^2\le R^2\), \(s&gt;1/2\).
 Use sample-average projection coefficients, uncapped dimensions \(J_g(m)=\lceil m^\beta\rceil\), \(J_h(m)=\lceil m^\alpha\rceil\),
-and a fixed burn-in \(n_0\ge1\). If \(0&lt;\beta&lt;\alpha&lt;1\) and \(2s\beta+\alpha&gt;1\), then for each fixed \(\xi\ge0\),</p>
+and a fixed burn-in \(n_0\ge1\). Retain the source lower-risk condition (Assumption 4.2, with \(a_h=1-\alpha\)):</p>
+\[
+L_h:=\liminf_{m\to\infty}m^{1-\alpha}\mathbb E\|\hat f^h_m-f_0\|_{L^2(P_X)}^2&gt;0.
+\]
+<p>If \(0&lt;\beta&lt;\alpha&lt;1\) and \(2s\beta+\alpha&gt;1\), then for each fixed \(\xi\ge0\),</p>
 \[
 \Pr\{\mathrm{RV}_n(h)\le\mathrm{RV}_n(g)\}
 \le C\bigl(n^{-\alpha}+n^{-(1-\alpha)}\bigr)\longrightarrow0.
 \]
-<p>The constant \(C\) does not depend on \(n\). For \(\beta=1/(2s+1)\), the condition is exactly \(\alpha&gt;\beta\).</p>
+<p>The constant \(C\) does not depend on \(n\); it may depend on the fixed model and the onset of risk separation. For \(\beta=1/(2s+1)\), the condition is exactly \(\alpha&gt;\beta\).</p>
 </div>
-<p>The positive lower bound on noise variance is an added condition: it guarantees that sufficiently many extra coefficients impose a genuine variance cost.
-The theorem concerns the original wRV selector and uncapped sequences. It is separate from the capped simulation experiment.</p>
+<p>The earlier draft imposed a positive lower bound on conditional noise variance. This revision replaces it with the source’s own expected-risk lower rate. The smaller candidate’s risk is of a strictly lower order, so the source condition supplies the signal gap. Positive noise variance is one sufficient way to obtain that gap, but is not necessary. The statistic is unchanged, and the theorem concerns uncapped sequences, separately from the capped experiment.</p>
 
 <h3>Why the B term is smaller than the signal</h3>
 <p>Let \(\delta_{j,m}=\hat\theta_{j,m}-\theta_j\) and \(I_m=\{J_g(m),\ldots,J_h(m)-1\}\).
@@ -277,7 +280,10 @@ Orthonormality gives the conditional risk difference</p>
 d_m=\sum_{j\in I_m}(\delta_{j,m}^2-\theta_j^2).
 \]
 <p>There are about \(m^\alpha\) extra coefficients.
-The signal satisfies \(\mathbb E d_m\ge c m^{\alpha-1}\) for large \(m\): the extra variance dominates the removed bias.
+Here \(r_m^g=\|\hat f_m^g-f_0\|^2\) is integrated risk after \(m\) training observations. The smaller candidate satisfies
+\(\mathbb E r_m^g\le C(m^{\beta-1}+m^{-2s\beta})=o(m^{\alpha-1})\), while the retained source assumption gives
+\(\mathbb E r_m^h\ge (L_h/2)m^{\alpha-1}\) eventually. Thus
+\(\mathbb E d_m=\mathbb E r_m^h-\mathbb E r_m^g\ge (L_h/4)m^{\alpha-1}\) for large \(m\).
 For the fluctuation, a fourth-moment expansion and Bessel’s inequality give</p>
 \[
 \operatorname{Var}(d_m)\le C\left(\frac{|I_m|^2}{m^3}+\frac{|I_m|}{m^2}\right)
@@ -300,6 +306,26 @@ No covariance cancellation is required.</p>
 <p><a href="theory/consistency_proof.pdf">Read the full proof (PDF)</a> · <a href="theory/consistency_proof.tex">LaTeX source</a></p>
 <p class="status">The argument has received AI review and numerical checks, not formal verification or documented expert review.
 A targeted literature search found no matching resolution; novelty is not established. This does not settle the boundary for arbitrary estimators.</p>
+
+<details id="source-scope"><summary>Why a noise lower bound is unnecessary; literature check</summary>
+<p>The signal argument uses the source risk scale, not noise positivity. Run <code>python3 check_source_separation.py</code> for an exact worked example. For a concrete noiseless example, take the trigonometric basis,
+\(X\sim\mathrm{Uniform}[0,1]\), and \(Y=f_0(X)=1\). The constant coefficient is exact, but estimating extra sine and cosine coefficients still introduces random-design variation:</p>
+\[
+\mathbb E r_m^h=\frac{\lceil m^\alpha\rceil-1}{m},\qquad
+m^{1-\alpha}\mathbb E r_m^h\longrightarrow1.
+\]
+<p>The source lower-risk condition therefore holds even though noise variance is zero. Without any risk separation, a guarantee is impossible: when \(Y=0\) almost surely, every fit and score is identical.</p>
+<p><strong>For the standard trigonometric basis, separation is automatic.</strong> Let \(q=\mathbb E[Y^2]\). Each complete sine–cosine pair satisfies</p>
+\[
+V_{2k-1}+V_{2k}=2q-\theta_{2k-1}^2-\theta_{2k}^2.
+\]
+<p>The squared coefficients have a finite sum, and a prefix leaves at most one bounded basis term unpaired. Hence
+\(\sum_{j&lt;J}V_j=Jq+O(1)\). With the theorem’s smoothness and exponent conditions,
+\(m^{1-\alpha}\mathbb E r_m^h\to q\).
+Thus the risk lower-rate condition holds whenever \(Y\) is not zero almost surely—even with zero observation noise. This uses uniform \(X\) and the standard paired trigonometric order; it is not asserted for arbitrary orthonormal bases.</p>
+<p>The argument retains the source’s inferior-risk assumption and derives the superior-risk upper bound. Its own fourth-moment estimates suffice; the stricter source stability inequality is not used. For the source Sobolev setting \(s\ge1\), the stated \(s&gt;1/2\) condition is satisfied.</p>
+<p><strong>Literature check, November 29, 2026.</strong> The relevant sections of the source paper and Lei’s monograph were examined, together with an indexed forward-citation list and three accessible related manuscripts. No matching theorem was found in that material. A further related paper by Quan and Long (2026) was located, but its full text was unavailable through the publisher preview, so it has not been ruled out. Citation indexing and keyword searches are incomplete; novelty is still unconfirmed. Sources, queries and limitations are in <a href="theory/literature_check.json">the search record</a>.</p>
+</details>
 
 <details id="exact-details"><summary>Technical details: exact B variance and B–C covariance</summary>
 <p>The following covariance calculation uses the simulation’s independent symmetric noise \(\varepsilon=\pm\sigma\).
