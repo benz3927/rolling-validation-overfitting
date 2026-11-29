@@ -1,0 +1,64 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\usebeamercolor[fg]{page number in head/foot}\scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace{1.2em}\vspace{0.8em}}
+\definecolor{navy}{HTML}{1A1A1A}\definecolor{accent}{HTML}{CC0033}\definecolor{soft}{HTML}{333333}
+\setbeamercolor{normal text}{fg=soft}\setbeamercolor{title}{fg=navy}
+\setbeamercolor{structure}{fg=accent}\setbeamercolor{page number in head/foot}{fg=soft}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}\setbeamerfont{title}{series=\bfseries,size=\huge}
+\setbeamercolor{frametitle}{fg=navy,bg=white}
+\setbeamertemplate{frametitle}{\nointerlineskip\vspace*{0.5em}\begin{beamercolorbox}[wd=\paperwidth,ht=3.6ex,dp=1.2ex,leftskip=1.4em,rightskip=1em]{frametitle}\usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}\par\nointerlineskip\hspace*{1.4em}{\color{accent}\rule{3.2em}{1.6pt}}\vspace{0.8em}}
+\setbeamercolor{block title}{fg=white,bg=black!72}\setbeamercolor{block body}{fg=soft,bg=black!5}
+\setbeamerfont{block title}{series=\bfseries,size=\normalsize}
+\setbeamertemplate{itemize item}{--}\setbeamertemplate{itemize subitem}{--}
+\setlength{\leftmargini}{1.2em}
+\newcommand{\E}{\mathbb{E}}\newcommand{\RV}{\mathrm{RV}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\hl}[1]{{\color{accent}\textbf{#1}}}
+\addtolength{\itemsep}{0.4em}
+\let\olditemize\itemize\renewcommand{\itemize}{\olditemize\setlength{\itemsep}{0.55em}}
+
+\title{When can validation catch mild overfitting?}
+\subtitle{Rolling validation at the boundary where the existing theorem stops}
+\author{Benjamin Zhao}
+\institute{Rutgers University \,$\cdot$\, Regression Analysis (16:960:563) \,$\cdot$\, Open Problem 07 \,$\cdot$\, Team 3}
+\date{Fall 2026}
+
+\begin{document}
+
+\begin{frame}{Can rolling validation reject a model that overfits only slightly?}
+\begin{columns}[c]
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+\item Rolling validation: each model predicts the next data point, then trains on it. The smaller total error wins.
+\item Known: it rejects models that \emph{underfit} (Zhang and Lei, 2025).
+\item Open: for a slightly too large model, their condition holds only with \hl{equality}. The theorem gives no answer.
+\item My simulation: correct picks rise from \hl{60\%} to \hl{95\%}.
+\end{itemize}
+\end{column}
+\begin{column}{0.5\textwidth}
+\includegraphics[width=\textwidth]{selection_probability.png}
+\end{column}
+\end{columns}
+\medskip
+{\footnotesize Benjamin Zhao \,$\cdot$\, Team 3 \,$\cdot$\, Open Problem 07 \,$\cdot$\, written and checked with AI (Claude and Codex)}
+\end{frame}
+
+\begin{frame}{A draft proof: it does, and no cancellation is needed}
+\[
+\text{score gap}\;=\;\text{expected advantage}\;+\;\text{random fluctuation}
+\]
+\begin{itemize}
+\item The paper guessed that parts of the fluctuation cancel each other.
+\item The simulation suggested more: the fluctuation grows more slowly than the advantage.
+\item Key step: the overfitter's extra risk is a sum of squared sample means, so its variance can be bounded directly.
+\end{itemize}
+\begin{block}{Result (draft): projection estimators, the paper's own assumptions}
+\[
+\Pr\{\text{wRV picks the overfitter}\}\;\le\;C\,\bigl(n^{-\alpha}+n^{-(1-\alpha)}\bigr)\;\to\;0
+\]
+\end{block}
+\end{frame}
+
+\end{document}

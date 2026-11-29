@@ -1,0 +1,229 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,graphicx}
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\usebeamercolor[fg]{page number in head/foot}\scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace{1.2em}\vspace{0.8em}}
+\definecolor{navy}{HTML}{1A1A1A}\definecolor{accent}{HTML}{CC0033}\definecolor{soft}{HTML}{333333}
+\setbeamercolor{normal text}{fg=soft}\setbeamercolor{title}{fg=navy}
+\setbeamercolor{structure}{fg=accent}\setbeamercolor{page number in head/foot}{fg=soft}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}\setbeamerfont{title}{series=\bfseries,size=\huge}
+\setbeamercolor{frametitle}{fg=navy,bg=white}
+\setbeamertemplate{frametitle}{\nointerlineskip\vspace*{0.5em}\begin{beamercolorbox}[wd=\paperwidth,ht=3.6ex,dp=1.2ex,leftskip=1.4em,rightskip=1em]{frametitle}\usebeamerfont{frametitle}\insertframetitle\end{beamercolorbox}\par\nointerlineskip\hspace*{1.4em}{\color{accent}\rule{3.2em}{1.6pt}}\vspace{0.8em}}
+\setbeamercolor{block title}{fg=white,bg=black!72}\setbeamercolor{block body}{fg=soft,bg=black!5}
+\setbeamerfont{block title}{series=\bfseries,size=\normalsize}
+\setbeamertemplate{itemize item}{--}\setbeamertemplate{itemize subitem}{--}
+\setlength{\leftmargini}{1.2em}
+\newcommand{\E}{\mathbb{E}}\newcommand{\RV}{\mathrm{RV}}\newcommand{\Var}{\operatorname{Var}}\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\hl}[1]{{\color{accent}\textbf{#1}}}
+\addtolength{\itemsep}{0.4em}
+\let\olditemize\itemize\renewcommand{\itemize}{\olditemize\setlength{\itemsep}{0.55em}}
+
+\title{When can validation catch mild overfitting?}
+\subtitle{Rolling validation at the boundary where the existing theorem stops}
+\author{Benjamin Zhao}
+\institute{Rutgers University--New Brunswick \,$\cdot$\, Regression Analysis (16:960:563) \,$\cdot$\, Open Problem 07 \,$\cdot$\, Team 3}
+\date{Fall 2026}
+
+\begin{document}
+
+{\setbeamertemplate{footline}{}
+\begin{frame}
+\titlepage
+\note{(0:30) I'm Ben Zhao. My project is Open Problem 07: can rolling validation reject a model that overfits only slightly? The published theorem stops exactly at that case.}
+\end{frame}}
+
+\begin{frame}{Weighted rolling validation (wRV)}
+\[
+\RV_n(f)\;=\;\sum_{i=n_0+1}^{n} i^{\,\xi}\,\bigl(\hat f_{i-1}(X_i)-Y_i\bigr)^2
+\]
+\begin{itemize}
+\item Data arrive one point at a time. The fit from points $1,\dots,i-1$ predicts point $i$.
+\item Every prediction is scored on a point the model has not seen. Then that point joins the training data.
+\item Larger $\xi$ gives later predictions more weight. The paper recommends $\xi=1$.
+\item Pick the model with the smaller score.
+\end{itemize}
+\note{(2:00) Method from Zhang and Lei (2025). Each term is honest test error, and no data is held out permanently.}
+\end{frame}
+
+\begin{frame}{Projection estimator: keep the first $J$ basis functions}
+\[
+\hat\theta_{j,m}=\frac1m\sum_{t=1}^{m}Y_t\,\phi_j(X_t),\qquad
+\hat f_m(x)=\sum_{j<J(m)}\hat\theta_{j,m}\,\phi_j(x)
+\]
+\begin{itemize}
+\item Basis $\phi_j$: sines and cosines. Each coefficient is a plain sample average.
+\item Too few terms: squared bias at most of order $J^{-2s}$. Too many terms: variance of order $J/m$.
+\item Balanced choice for smoothness $s$: $J\asymp m^{1/(2s+1)}$. For $s=1$, that is $m^{1/3}$.
+\item Mild overfitter: $J\asymp m^{\alpha}$ with $\alpha>\tfrac{1}{2s+1}$, for example $m^{0.4}$. Its risk still goes to zero, only more slowly.
+\end{itemize}
+\note{(1:30) Coefficients are averages, which later makes exact variance calculations possible.}
+\end{frame}
+
+\begin{frame}{The open problem: the theorem stops exactly at mild overfitting}
+\[
+\text{needed: } b_h>\tfrac12+\tfrac{a_h}{2}
+\qquad\qquad
+\text{overfitter: } b_h=1-\tfrac{\alpha}{2}=\tfrac12+\tfrac{a_h}{2},\quad a_h=1-\alpha
+\]
+\begin{itemize}
+\item Zhang and Lei prove wRV picks the better model if the worse model is stable enough: its stability exponent $b_h$ must be \emph{strictly} above a threshold.
+\item For an underfitting model the condition holds.
+\item For the mild overfitter the two sides are \hl{equal}. The theorem gives no answer.
+\item Their simulations still show wRV working. They conjecture ``intricate cancellations'' between error terms.
+\end{itemize}
+\medskip
+\textbf{\color{navy}Question:} does wRV reject the overfitter, and is cancellation the reason?
+\note{(2:00) Equality, not strict inequality, so the theorem cannot rule the overfitter out.}
+\end{frame}
+
+\begin{frame}{The experiment: a simulation where the truth is known}
+\begin{itemize}
+\item $X\sim\mathrm{Uniform}[0,1]$, \ $Y=f_0(X)+\varepsilon$, \ $\varepsilon=\pm1$.
+\item True coefficients decay like $k^{-3/2}$ (smoothness $s=1$), 400 terms.
+\item Candidates: \texttt{opt} ($m^{1/3}$ terms), \texttt{over40} ($m^{0.4}$), \texttt{over50} ($m^{0.5}$), \texttt{under20} ($m^{0.2}$).
+\item 400 independent runs, each up to $n=100{,}000$. Weights $\xi=0,1,2$.
+\item Because the truth is known, each model's exact risk can be computed and compared with what wRV picked.
+\end{itemize}
+\medskip
+\textbf{\color{navy}Checks before trusting the code:} basis orthonormal (error $7\times10^{-15}$), no data leakage ($3\times10^{-15}$), score terms add back exactly ($5\times10^{-15}$).
+\note{(1:30) These checks do not depend on the AI that wrote the code.}
+\end{frame}
+
+\begin{frame}{Result 1: wRV does pick the right model, slowly}
+\begin{columns}[c]
+\begin{column}{0.62\textwidth}
+\includegraphics[width=\textwidth]{selection_probability.png}
+\end{column}
+\begin{column}{0.36\textwidth}
+{\color{accent}\bfseries\LARGE 60\% $\to$ 95\%}\\[0.3em]
+{\small correct picks against the mild overfitter, from $n=1{,}000$ to $n=100{,}000$}
+\begin{itemize}
+\item Strong overfitting and underfitting are rejected almost at once.
+\item Heavier weights did not help here.
+\end{itemize}
+\end{column}
+\end{columns}
+\note{(2:00) Blue line is the hard comparison. A simulation cannot prove what happens as n goes to infinity.}
+\end{frame}
+
+\begin{frame}{Result 2: each noise term grows more slowly than the signal}
+\begin{columns}[c]
+\begin{column}{0.62\textwidth}
+\includegraphics[width=\textwidth]{signal_vs_fluctuation.png}
+\end{column}
+\begin{column}{0.36\textwidth}
+\begin{itemize}
+\item Signal slope: \textbf{1.60}.
+\item Noise slopes: 1.00 ($\Delta A$), 1.24 ($\Delta B$), 1.27 ($\Delta C$).
+\item Cancellation is real but small: it removes about 20 to 35\% of the variance.
+\end{itemize}
+\medskip
+\hl{Idea:} if every term is already smaller than the signal, cancellation is not needed. Bound each one directly.
+\end{column}
+\end{columns}
+\note{(2:00) These slopes motivated the proof; they are not the proof.}
+\end{frame}
+
+\begin{frame}{Toward a proof: split the score gap}
+\[
+\RV_n(h)-\RV_n(g)\;=\;
+\underbrace{\sum_i i^{\xi}\,\E D_{i-1}}_{\text{signal } S_n}
+\;+\;\underbrace{\sum_i i^{\xi}\,(D_{i-1}-\E D_{i-1})}_{B_n}
+\;+\;\underbrace{\mathcal M_n}_{\text{martingale}}
+\]
+\[
+D_m\;=\;\|\hat f^{\,h}_m-f_0\|^2-\|\hat f^{\,g}_m-f_0\|^2\;=\;\sum_{j\in I_m}\bigl(\delta_{j,m}^2-\theta_j^2\bigr),
+\qquad \delta_{j,m}=\hat\theta_{j,m}-\theta_j
+\]
+\begin{itemize}
+\item $g$ is the optimal model, $h$ the overfitter. $I_m$ is the set of extra coefficients that only $h$ uses.
+\item $D_m$ is how much worse $h$ is after $m$ points.
+\item $h$ loses if signal $>$ noise. So: show $S_n$ is large, and $B_n$, $\mathcal M_n$ are small.
+\end{itemize}
+\note{(1:30) By orthonormality D has a very simple form. The general theory does not use that form.}
+\end{frame}
+
+\begin{frame}{Result 3: wRV rejects the overfitting projection estimator}
+\begin{block}{Theorem (draft)}
+I.i.d.\ data, $|Y|\le M$, bounded orthonormal basis, $\sum_j j^{2s}\theta_j^2\le R^2$ with $s>\tfrac12$, fixed burn-in $n_0\ge1$. Let $g$ use $\lceil m^{\beta}\rceil$ terms and $h$ use $\lceil m^{\alpha}\rceil$ terms (no cap), with $0<\beta<\alpha<1$ and $2s\beta+\alpha>1$, and let the risk of $h$ be of exact order $m^{\alpha-1}$. Then for every $\xi\ge0$,
+\[
+\Pr\bigl\{\RV_n(h)\le\RV_n(g)\bigr\}\;\le\;C\,\bigl(n^{-\alpha}+n^{-(1-\alpha)}\bigr)\;\longrightarrow\;0 .
+\]
+\end{block}
+{\small\begin{itemize}
+\item These are the assumptions of the paper's own example. Its strict stability inequality is not used.
+\item Trigonometric basis with uniform $X$: the risk condition holds automatically unless $Y\equiv0$.
+\item Covers every overfitting exponent $\alpha\in\bigl(\tfrac{1}{2s+1},1\bigr)$. \hl{No cancellation is used.}
+\end{itemize}}
+
+\note{(2:00) The assumptions are those of the paper's own example. What is dropped is the strict stability inequality.}
+\end{frame}
+
+\begin{frame}{Why it works: bound the variance of the risk gap directly}
+\[
+\E D_m\;\ge\;c\,m^{\alpha-1}\ \ (m\text{ large}),\qquad
+\Var(D_m)\;\le\;C\Bigl(\frac{|I_m|^2}{m^3}+\frac{|I_m|}{m^2}\Bigr)\;\le\;C\,m^{\alpha-2}
+\]
+\[
+\sd(B_n)\;\le\;\sum_i i^{\xi}\,\sd(D_{i-1})\;\le\;C\,n^{\xi+\alpha/2}
+\qquad\text{while}\qquad S_n\;\ge\;c\,n^{\xi+\alpha}
+\]
+\begin{itemize}
+\item $D_m$ is a sum of about $m^{\alpha}$ squared sample means. Fourth moments and Bessel's inequality give its variance.
+\item Its standard deviation is at most of order $m^{\alpha/2-1}$, far below its mean, which is of order $m^{\alpha-1}$.
+\item $\Var(\mathcal M_n)\le C\bigl(n^{2\xi+\alpha}+n^{2\xi+3\alpha-1}\bigr)$, also smaller than $S_n^2$. Chebyshev's inequality finishes the proof.
+\end{itemize}
+\note{(2:30) Bessel: the sum of squared covariances grows linearly in the number of coefficients, not quadratically. The triangle inequality allows perfect correlation across time.}
+\end{frame}
+
+\begin{frame}{How I used AI, and what the checks caught}
+\begin{columns}[t]
+\begin{column}{0.47\textwidth}
+\textbf{\color{navy}Workflow}
+\begin{itemize}
+\item Claude: reading the paper, simulation code, figures, first proof draft.
+\item Codex: independent review of the code and the math.
+\item Rule: each result is checked by something that did not produce it.
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{\color{navy}Errors found}
+\begin{itemize}
+\item Rounding bug: $\lceil 32768^{0.2}\rceil$ gave 9, not 8. All runs were redone.
+\item A wrong explanation of the smoother-truth run.
+\item Overstated rates in a summary.
+\item An extra noise assumption the proof did not need.
+\end{itemize}
+\end{column}
+\end{columns}
+\note{(1:30) Add your own sentence: what surprised you, and what you learned about checking AI output.}
+\end{frame}
+
+\begin{frame}{Where the project stands}
+\begin{columns}[t]
+\begin{column}{0.47\textwidth}
+\textbf{\color{navy}Status}
+\begin{itemize}
+\item Done: simulation, exact variance formulas, a four-page draft proof.
+\item Two independent AI reviews and numeric tests of each step found no errors.
+\item Open: AI and numeric checks only so far; novelty is not confirmed.
+\item Scope: projection estimators only.
+\end{itemize}
+\end{column}
+\begin{column}{0.47\textwidth}
+\textbf{\color{navy}What I learned}
+\begin{itemize}
+\item A simulation can show which bound to try.
+\item A stalled theorem does not mean the result fails. The bound may be loose.
+\item ``Rate-optimal'' is not ``best at every sample size''.
+\item With AI, the independent checks are the real work.
+\end{itemize}
+\end{column}
+\end{columns}
+\vfill
+{\footnotesize Blog and code: \texttt{benz3927.github.io/rolling-validation-overfitting}}
+\note{(1:00)}
+\end{frame}
+
+\end{document}
