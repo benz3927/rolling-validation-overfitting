@@ -128,5 +128,5 @@ axes[0].set_title("Selection accuracy, mildest overfitter, ξ = 1", loc="left", 
 axes[1].set_title("Signal-to-noise ratio (below 0: the overfitter has lower risk)", loc="left", color=INK, fontsize=10)
 axes[0].legend(fontsize=8, loc="lower right")
 fig.tight_layout()
-fig.savefig("figures/robustness.png", dpi=180)
+fig.savefig("figures/robustness.png", dpi=400)
 print("wrote figures/robustness.png")

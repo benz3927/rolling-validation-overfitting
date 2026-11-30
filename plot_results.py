@@ -98,7 +98,7 @@ ax.set_ylabel("P(wRV picks the optimal sequence)")
 ax.set_title("wRV selection accuracy, ξ = 1", loc="left", color=INK)
 ax.legend(loc="lower right")
 fig.tight_layout()
-fig.savefig("figures/selection_probability.png", dpi=180)
+fig.savefig("figures/selection_probability.png", dpi=400)
 
 # Figure 2: signal vs fluctuation scale (opt vs over40, xi = 1)
 c = key("over40", 1)
@@ -115,7 +115,7 @@ ax.set_ylabel("size (log scale)")
 ax.set_title("Signal vs. noise in the score gap: opt vs over40, ξ = 1", loc="left", color=INK)
 ax.legend(fontsize=8.5, loc="upper left")
 fig.tight_layout()
-fig.savefig("figures/signal_vs_fluctuation.png", dpi=180)
+fig.savefig("figures/signal_vs_fluctuation.png", dpi=400)
 
 # Figure 3: cancellation ratio and correlations (opt vs over40, xi = 1)
 fig, axes = plt.subplots(1, 2, figsize=(9.6, 3.6))
@@ -141,7 +141,7 @@ ax.set_xlabel("sample size n")
 ax.set_title("Correlations between the terms (opt vs over40)", loc="left", color=INK, fontsize=10)
 ax.legend(fontsize=8.5, loc="lower right")
 fig.tight_layout()
-fig.savefig("figures/cancellation.png", dpi=180)
+fig.savefig("figures/cancellation.png", dpi=400)
 
 # console report
 for o in ("over40", "over50", "under20"):
