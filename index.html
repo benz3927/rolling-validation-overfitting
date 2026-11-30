@@ -224,7 +224,8 @@ At \(n=100{,}000\), the <code>over40</code> comparison gives 0.980, 0.953, and 0
   <tr><td><strong>Slightly too complex</strong></td><td><code>over40</code></td><td class="num">16</td><td>Close</td><td><strong>Hard, 60%</strong></td></tr>
   <tr><td>Much too complex</td><td><code>over50</code></td><td class="num">32</td><td>Far above</td><td>Easy, 97%</td></tr>
 </table>
-<p>A model far from the right size, in either direction, makes clearly worse predictions, and validation rejects it almost at once. A model close to the right size makes almost the same predictions, so validation needs much more data to tell them apart. That close case is the one the existing theorem does not cover.</p>
+<p>“Right size” means the reference rule whose number of terms grows at the rate that balances squared bias and variance under the stated smoothness assumptions. It does not mean best at every sample size: a slightly larger model can still have lower prediction error at a small sample size.</p>
+<p>In this simulation, the candidates far below or above the reference size are rejected much more reliably at 1,000 points. The slightly larger candidate is harder to distinguish, and selection improves as more data arrive. This comparison is the overfitting case left unresolved by the existing general theorem; distance in the number of terms alone does not determine prediction quality in general.</p>
 
 <h3>Cancellation is measurable, but modest</h3>
 <figure><img src="figures/cancellation.png" alt="Variance cancellation ratio and correlations of paired fluctuation terms" loading="lazy">
