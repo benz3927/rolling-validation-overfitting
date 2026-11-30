@@ -216,6 +216,15 @@ These checks test scaling, leakage, decomposition, and centering; they do not es
 <p>Against <code>over40</code>, selection of <code>opt</code> rises from 0.60 at \(n=1{,}000\) (95% interval 0.55–0.65)
 to 0.953 at \(n=100{,}000\) (0.93–0.97). Selection against <code>over50</code> and <code>under20</code> is nearly perfect over this range.
 At \(n=100{,}000\), the <code>over40</code> comparison gives 0.980, 0.953, and 0.915 for \(\xi=0,1,2\): heavier weighting does not help in this design.</p>
+<p>The table shows why the three comparisons behave so differently. With 1,000 data points, the rate-optimal rule <code>opt</code> uses 10 terms:</p>
+<table>
+  <tr><th>Model</th><th>Name here</th><th class="num">Terms at 1,000 points</th><th>Distance from the right size</th><th>How often validation picks <code>opt</code></th></tr>
+  <tr><td>Too simple</td><td><code>under20</code></td><td class="num">4</td><td>Far below</td><td>Easy, 100%</td></tr>
+  <tr><td><strong>Right size</strong></td><td><code>opt</code></td><td class="num">10</td><td>None</td><td>Reference</td></tr>
+  <tr><td><strong>Slightly too complex</strong></td><td><code>over40</code></td><td class="num">16</td><td>Close</td><td><strong>Hard, 60%</strong></td></tr>
+  <tr><td>Much too complex</td><td><code>over50</code></td><td class="num">32</td><td>Far above</td><td>Easy, 97%</td></tr>
+</table>
+<p>A model far from the right size, in either direction, makes clearly worse predictions, and validation rejects it almost at once. A model close to the right size makes almost the same predictions, so validation needs much more data to tell them apart. That close case is the one the existing theorem does not cover.</p>
 
 <h3>Cancellation is measurable, but modest</h3>
 <figure><img src="figures/cancellation.png" alt="Variance cancellation ratio and correlations of paired fluctuation terms" loading="lazy">
