@@ -9,44 +9,43 @@ VIDEO SCRIPT
 Slide 1: When can validation catch mild overfitting?
 - Hi, I’m Ben Zhao. For my Regression Analysis project, I worked on Open Problem 7.
 - This project is about validation in regression and machine learning problems.
-- We usually want to try several models before choosing the best one for our dataset.
-- Validation is how we choose: we check how well each model predicts data it wasn’t trained on, and
-  we pick the one that predicts best.
+- In the training step, we usually fit several models, because we don’t know in advance which one is
+  best for our dataset.
+- Validation is how we choose between them: we check how well each model predicts data it wasn’t
+  trained on, and we pick the one that predicts best.
 - My question is: can validation tell a good model from one that’s just a little too complex?
 - The short answer is yes, with enough data. I’ll show an experiment and the idea behind a draft
   proof. The full proof is on the blog.
 
 Slide 2: The open question
-- [Point to the formula.] This is a regression. The waves are the predictors, and the question is
-  how many to include. Each wave is one term. More terms give a more flexible curve, but also more
-  things to estimate from noisy data.
+- Let me start with the models. [Point to the formula.] Each one is a regression. The waves are the
+  predictors, and the question is how many to include. Each wave is one term. More terms give a more
+  flexible curve, but also more things to estimate from noisy data.
 - [Left picture.] With 4 terms the model is too stiff. It misses the shape. [Middle.] With 32 terms
   it’s too flexible. It starts following the noise.
 - [Right.] This is the hard case: 10 terms against 16. We can barely tell them apart.
 - Both models get better with more data. The bigger one just gets better more slowly. That’s what I
   mean by mild overfitting.
-- Zhang and Lei studied this method. Their theorem covers the too simple case, but not the slightly
-  too complex one. They guessed it might still work if some error terms cancel each other out.
-  That’s the open problem.
+- So what does the theory say? Zhang and Lei studied this method. Their theorem covers the too
+  simple case, but not the slightly too complex one. They guessed it might still work if some error
+  terms cancel each other out. That’s the open problem.
 - So I ask two things. Does validation reject the slightly too complex model in the end? And does it
   need that cancellation?
 - First, here’s how rolling validation works.
 
 Slide 3: Weighted rolling validation
-- Rolling validation is the same idea, done one point at a time. Ordinary cross-validation splits a
-  fixed data set into chunks. Rolling validation is for data that arrive one point at a time. Fit on
-  the points we have, predict the next point, and square the error. Then add that point to the data
-  and repeat.
-- This is the online setting. Data come in one point at a time, and the points are random. I don’t
-  choose them.
+- Rolling validation is the same idea, but for data that arrive one point at a time. Ordinary cross-
+  validation splits a fixed data set into chunks. Here, we fit on the points we have, predict the
+  next point, and square the error. Then we add that point to the data and repeat.
+- This is called the online setting. The points come in at random. I don’t choose them.
 - [Point to the diagram.] Blue points are already used for fitting. The red point is the next one.
   The model has to predict it before it sees the answer. So every prediction is a fair test.
 - [Point to the formula.] The score adds up all those squared errors. A smaller score means better
   predictions, so we pick the model with the smaller score.
-- The weight makes later errors count more. Why? Early predictions are made when the model has very
-  little data, so they’re noisy. The weight makes the later, better-trained predictions count more.
-  I use xi equals one, so the error on point i is multiplied by i. And I start scoring after the
-  first 100 points.
+- There’s one more piece in the formula: the weight. It makes later errors count more. Why? Early
+  predictions are made when the model has very little data, so they’re noisy. The weight makes the
+  later, better-trained predictions count more. I use xi equals one, so the error on point i is
+  multiplied by i. And I start scoring after the first 100 points.
 - One more thing. A model here isn’t fixed. It’s allowed to add terms as more data come in. So next,
   the models.
 
@@ -63,9 +62,10 @@ Slide 4: Models: curves made of waves
   16.
 - By right size I mean the best growth rate. It doesn’t have to be the best exact number at every
   sample size.
-- [Point to the bottom formula.] Here’s where the paper’s proof stops. It needs one number to be
-  strictly bigger than another. For my model the two are equal. Both are 0.8. So the proof can’t
-  decide. That doesn’t mean the method fails. It just means this proof doesn’t cover it.
+- [Point to the bottom formula.] Now, back to the open problem. Here’s where the paper’s proof
+  stops. It needs one number to be strictly bigger than another. For my model the two are equal.
+  Both are 0.8. So the proof can’t decide. That doesn’t mean the method fails. It just means this
+  proof doesn’t cover it. So theory alone can’t answer the question.
 
 Slide 5: The experiment
 - So I ran an experiment where I know the truth. With real data we never know the true curve, so we
@@ -80,10 +80,10 @@ Slide 5: The experiment
   the truth. 4 terms is too stiff. 32 terms wiggles. 10 and 16 look almost the same.
 - The number above each panel is that model’s average error over many data sets. It’s not the error
   of the one curve drawn here. It’s about 0.036 for 10 terms and 0.038 for 16. So 16 is only about 4
-  percent worse. So the question is: can validation spot a 4 percent difference through all that
-  noise?
+  percent worse.
 - On this one sample, 16 actually happens to fit a little better. So one picture can’t settle it.
-  That’s why I repeat every comparison 400 times, with up to 100,000 points.
+  That’s why I repeat every comparison 400 times, with up to 100,000 points. So the question is: can
+  validation spot a 4 percent difference through all that noise?
 - Before the results, a word on how I used AI.
 
 Slide 6: How AI was used and checked
@@ -103,9 +103,9 @@ Slide 6: How AI was used and checked
 - And two AIs agreeing doesn’t make a proof correct. So here’s what held up.
 
 Slide 7: Validation picks the right size
-- [Point to the axes.] Along the bottom is the number of data points. Up the side is how often
-  validation picks the right size, out of 400 runs. Each line is the right size against one other
-  model.
+- Here’s the first result. [Point to the axes.] Along the bottom is the number of data points. Up
+  the side is how often validation picks the right size, out of 400 runs. Each line is the right
+  size against one other model.
 - The too simple model and the much too complex one are easy. Validation catches them almost every
   time.
 - [Point to the red line.] This is the hard case, 10 against 16. At 1,000 points validation is right
@@ -119,8 +119,9 @@ Slide 7: Validation picks the right size
   happens after that. For that, I need to look at why it works.
 
 Slide 8: Noise grows slower than signal
-- Take the gap between the two scores. It has two parts. The signal is the average gap, which is the
-  right size’s advantage. The noise is the random variation around that average.
+- This is the second result: why it works. Take the gap between the two scores. It has two parts.
+  The signal is the average gap, which is the right size’s advantage. The noise is the random
+  variation around that average.
 - For validation to work, the signal has to beat the noise.
 - I split the noise into three sources. A is where the next point happens to land. B is how much the
   fitted model’s error varies. C is the data noise mixing with the prediction error.
@@ -131,10 +132,10 @@ Slide 8: Noise grows slower than signal
 - The paper guessed that the noise terms cancel each other. They do, a little. That takes off 20 to
   35 percent of the variance.
 - The proof doesn’t need that cancellation. The graph suggests the idea: bound each noise term on
-  its own. But the slopes are only a clue. The proof needs its own math.
+  its own. But the slopes are only a clue. The proof needs its own math, and that’s the next slide.
 
 Slide 9: Validation rejects overfitting
-- This is the draft theorem. It’s a draft. No expert has checked it yet.
+- This is the third result, the draft theorem. It’s a draft. No expert has checked it yet.
 - [Point to In words.] It says: as the data grow, the chance that validation picks the too complex
   model goes to zero.
 - [Point to the formula.] Here n is the number of data points. The left side is the chance that the
