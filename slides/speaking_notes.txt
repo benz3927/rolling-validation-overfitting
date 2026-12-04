@@ -31,12 +31,17 @@ Slide 3: Weighted rolling validation. Target 1:45
 
 Slide 4: Models: curves made of waves. Target 2:00
 - Each model is a curve made by adding waves: a flat line, then cosines and sines.
-- [Point to the first formula.] Each wave has a weight. We estimate it with an average over the
-  data.
+- [Point to the first formula.] Each wave has a coefficient. It says how much of that wave is in the
+  curve. We estimate it with an average over the data.
+- The waves are orthonormal. Think of perpendicular axes: you can read off each coordinate on its
+  own.
+- Same here. Each coefficient comes from its own simple average. In ordinary regression we’d have to
+  invert X-transpose-X. Here we don’t.
 - J is how many waves we keep. Too few: too stiff. Too many: too noisy.
 - The right size is J about m to the one third. Slightly too complex is m to the 0.4. At 1,000
   points, that’s 10 against 16.
-- The paper’s proof needs a strict inequality. Here the two sides are equal, so it can’t decide.
+- [Point to the bottom formula.] The paper’s proof needs b greater than one half plus a over two.
+  For this model the two sides are equal. With 0.4, both are 0.8. So the proof can’t decide.
 - The obstacle: each refit reuses the same data, so the errors are linked.
 
 Slide 5: The experiment. Target 1:45
