@@ -1,5 +1,7 @@
 # When Can Validation Catch Mild Overfitting?
 
+Blog post: https://benz3927.github.io/rolling-validation-overfitting/
+
 Course project for Regression Analysis (16:960:563), Rutgers, Fall 2026. Open Problem 07.
 
 This project studies weighted rolling validation (wRV) from Zhang & Lei (2025), *Online estimation with rolling validation*, Annals of Statistics 53(6), arXiv:2310.12140. The question is whether wRV picks the rate-optimal model over a mildly overfitting one. Their proof stops just short of covering that case.
