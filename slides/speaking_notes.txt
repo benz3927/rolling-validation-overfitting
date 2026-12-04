@@ -50,9 +50,9 @@ Slide 5: The experiment. Target 1:45
 - [Left.] I chose the true curve, so I know the right answer.
 - [Middle.] The method only sees 1,000 noisy points. The noise is plus or minus one, like a coin
   flip. So the points form two bands, and the true curve is in the middle.
-- [Right.] These are the four models fitted to those points. A good fit runs through the middle.
-- 4 terms is too stiff. 32 terms wiggles. 10 and 16 are almost the same.
-- Because I know the truth, I can measure each model’s average error. 10 and 16 differ by only 4
+- [Right.] Each small panel is one model fitted to those points. The dark line is the truth.
+- 4 terms is too stiff. 32 terms wiggles. 10 and 16 look almost the same.
+- Because I know the truth, I know each model’s average error. 10 and 16 differ by only 4
   percent. That’s the hard case.
 - Each comparison runs 400 times, up to 100,000 points.
 
