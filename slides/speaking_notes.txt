@@ -8,9 +8,10 @@ VIDEO SCRIPT
 
 Slide 1: When can validation catch mild overfitting?
 - Hi, I’m Ben Zhao. For my Regression Analysis project, I worked on Open Problem 7.
-- This project is about validation. In this course we used it for model selection: when you have
-  several regression models, for example with different numbers of predictors, you check how well
-  each one predicts data it wasn’t trained on, and you pick the one that predicts best.
+- This project is about validation. In regression and machine learning, you often have several
+  candidate models, for example with different numbers of predictors. After training them on the
+  training data, you validate: you check how well each one predicts data it wasn’t trained on, and
+  you pick the best one. Only then would you use it on a held-out test set.
 - My question is: can validation tell a good model from one that’s just a little too complex?
 - The short answer is yes, if you have enough data. I’ll show an experiment and the idea behind a
   draft proof. The full proof is on the blog.
