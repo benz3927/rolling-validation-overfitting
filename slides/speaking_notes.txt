@@ -46,11 +46,13 @@ Slide 3: Weighted rolling validation
 - This is called the online setting. The points arrive at random, and I don’t choose them.
 - [Point to the diagram.] The blue points are already used for fitting, and the red one is next. The
   model predicts it before seeing the answer, so every prediction is a fair test.
-- [Point to the formula.] The score adds up those squared errors, and we pick the model with the
-  smaller score.
+- [Point to the formula.] Inside the brackets, f-hat with i minus 1 is the model fitted on the first
+  i minus 1 points, so f-hat of X i is its prediction for point i, and Y i is the actual value. The
+  score adds up those squared prediction errors, and we pick the model with the smaller score.
 - The formula also has a weight. Early predictions come from very little data, so they’re noisy, and
   the weight makes later, better-trained predictions count more. I use xi equal to one, so the error
-  on point i is multiplied by i, and scoring starts after the first 100 points.
+  on point i is multiplied by i, and scoring starts after the first 100 points, which is the warm-up
+  n zero on the slide.
 - One last thing: the models here aren’t fixed. They add terms as more data come in, which brings us
   to the models themselves.
 
@@ -58,8 +60,11 @@ Slide 4: Models: curves made of waves
 - Each model builds a curve from waves: a flat line, then cosines and sines. This kind of model is
   called a projection estimator. Slow waves give the broad shape, and fast waves give the fine
   wiggles.
-- [Point to the first formula.] Each wave has a coefficient, which says how much of that wave is in
-  the curve, and we estimate it with a simple average over the data.
+- [Point to the first formula.] Each wave has a coefficient, theta j, which says how much of that
+  wave is in the curve. Its estimate, theta-hat, is the average of Y times the wave over the m data
+  points, and the fitted curve adds up the first J waves with those coefficients. [Point to the
+  second formula.] These are the waves themselves: a constant, then cosines and sines. The square
+  root of two just scales each wave to size one.
 - That works because the waves are orthonormal. Like perpendicular axes, each coordinate can be read
   off on its own, so each coefficient gets its own average.
 - J is how many waves we keep. With too few, the curve can’t bend enough to follow the shape, and
@@ -67,12 +72,20 @@ Slide 4: Models: curves made of waves
 - With m training points, the right size grows like m to the one third, and the slightly too complex
   one grows faster, like m to the 0.4. On the slide, that exponent is called alpha. At 1,000 points,
   that’s 10 terms against 16.
-- By right size I mean the best growth rate, which isn’t always the best exact number at every
-  sample size.
-- [Point to the bottom formula.] Back to the open problem: this is where the paper’s proof stops. It
-  needs one number to be strictly bigger than another, but for my model they’re equal. With alpha
-  equal to 0.4, both are 0.8. That doesn’t mean the method fails, only that theory alone can’t
-  answer the question yet.
+- Why m to the one third? Each extra term captures a bit more of the true shape, but it adds noise,
+  because its coefficient is estimated from noisy data. The missing-shape error shrinks like one
+  over J squared, and the noise error grows like J over m. These two balance when J is about m to
+  the one third, so that size has the smallest error, which shrinks like m to the minus two thirds.
+  With m to the 0.4 terms, the noise part is bigger, and the error only shrinks like m to the minus
+  0.6. So both improve, but the right size improves faster. By right size I mean this best growth
+  rate, which isn’t always the best exact number at every sample size.
+- [Point to the bottom formula.] Back to the open problem: this is where the paper’s proof stops.
+  Their theorem uses two rates. The rate a says how fast a model’s error shrinks, and the rate b
+  says how little the fit moves when one data point is swapped out. The theorem needs b to be
+  strictly bigger than one half plus a over two. For the slightly too complex model, a is 1 minus
+  alpha, which is 0.6, and b is 1 minus alpha over 2, which is 0.8. One half plus a over two is also
+  0.8, so the two sides are equal, not bigger. That doesn’t mean the method fails, only that theory
+  alone can’t answer the question yet.
 
 Slide 5: The experiment
 - That brings us to the second step, my approach: an experiment where I know the truth. With real
@@ -88,8 +101,9 @@ Slide 5: The experiment
 - [Point to the grid.] Each small panel is one model fitted to those same points, with the true
   curve as the dark line. The 4-term model is too simple to follow the shape and the 32-term model
   wiggles with the noise, while 10 and 16 look almost the same.
-- The number above each panel is that model’s average error over many data sets, not the error of
-  the curve drawn here. It’s about 0.036 for 10 terms and 0.038 for 16, so 16 is only about 4
+- The number above each panel is that model’s average error, meaning the average squared distance
+  between the fitted curve and the true curve, taken over many data sets. It’s not the error of the
+  one curve drawn here. It’s about 0.036 for 10 terms and 0.038 for 16, so 16 is only about 4
   percent worse.
 - On this one sample, 16 actually fits a little better, so one picture can’t settle it. That’s why I
   repeat every comparison 400 times, with up to 100,000 points, to see whether validation can spot a
@@ -101,14 +115,15 @@ Slide 6: How AI was used and checked
   and Codex reviewed the code and the math separately.
 - It worked as a loop: produce something, test it, send back the problems, fix them, and check
   again. My rule was that every result had to be checked by something that didn’t produce it.
-- That caught real mistakes. One was a rounding bug: the model size rounds up, and a tiny floating-
-  point error sometimes added an extra term, so we fixed it and reran every simulation.
+- That caught real mistakes. One was a rounding bug. The model size is rounded up, and 32,768 to the
+  0.2 should be exactly 8, but the computer got a hair above 8, so rounding up gave 9. That gave the
+  model one extra term, so we fixed it and reran every simulation.
 - Another was an explanation that assumed the model with the better growth rate is better at every
   sample size. Exact calculations showed the ranking can flip at small samples.
 - The other two on the slide were a summary that overstated some growth rates and a proof draft with
-  an assumption it didn’t need, and both were fixed in review. We also refit models without the test
-  point, added the pieces of the score back together, and compared exact variance formulas with
-  10,000 separate simulated runs.
+  an assumption it didn’t need, and both were fixed in review. [Point to Checks.] We also checked
+  that no model ever sees the point it predicts, that the pieces of the score add back up to the
+  exact total, and that the exact variance formulas match 10,000 separate simulated runs.
 - My part was to keep coming back to the question, push for clearer explanations and pictures, and
   ask for another review when I wasn’t sure. To be honest, the math was done with AI, and I didn’t
   work every step by hand.
@@ -130,16 +145,19 @@ Slide 7: Validation picks the right size
   happens beyond it. For that, we need to understand why it works.
 
 Slide 8: Noise grows slower than signal
-- That’s the second result: why it works. Look at the gap between the two models’ scores. Its
-  average is the signal, which is the right size’s advantage, and the random variation around it is
-  the noise.
+- That’s the second result: why it works. Look at the gap between the two models’ scores: the too
+  complex model’s score minus the right size’s score. When the gap is positive, validation picks the
+  right size. Its average is the signal, which is the right size’s advantage, and the random
+  variation around it is the noise. The signal keeps growing because every new point adds a small
+  expected advantage, and later points get more weight.
 - For validation to work, the signal has to beat the noise.
 - The noise has three sources. A comes from where the next point lands, B from how much the fitted
   model’s error varies, and C from the data noise mixing with the prediction error. The delta on the
   slide means the difference between the two models.
 - [Point to the graph.] The red line is the signal, the dashed lines show the size of each noise
   term as a standard deviation, and the black line is all three combined. Both axes are on a log
-  scale, so a steeper line means faster growth.
+  scale, so a line’s slope is its growth rate: a slope of 1.6 means it grows roughly like n to the
+  1.6.
 - The signal has a slope of 1.6, and the noise terms about 1.0, 1.24 and 1.27, so over this range
   the signal grows faster than every one of them.
 - The paper guessed the noise terms would cancel each other. They do, but only a little, taking off
@@ -152,10 +170,12 @@ Slide 9: Validation rejects overfitting
   checked it yet.
 - [Point to In words.] It says that as the data grow, the chance that validation picks the too
   complex model goes to zero.
-- [Point to the formula.] Here n is the number of data points, g is the right-size model and h is
-  the too complex one. The left side is the chance that h gets an equal or better score, and the
-  right side, with C just a constant, is an upper bound that shrinks to zero. It doesn’t give the
-  exact chance at a small sample.
+- [Point to the formula.] Here n is the number of data points, g is the right-size model with about
+  m to the beta terms, and h is the too complex one with about m to the alpha terms. In my
+  experiment beta is one third and alpha is 0.4. The left side is the chance that h gets an equal or
+  better score, and the right side, with C just a constant, is an upper bound that shrinks to zero.
+  With alpha equal to 0.4, it shrinks roughly like n to the minus 0.4. It doesn’t give the exact
+  chance at a small sample.
 - The proof follows the last slide: the right size’s advantage keeps growing, while the noise grows
   more slowly.
 - The hard part is that every refit reuses the same data, so the errors are linked from step to
@@ -172,7 +192,7 @@ Slide 9: Validation rejects overfitting
   cancellation needed.
 - [Point to Assumptions.] The assumptions are on the slide: independent data from the same
   distribution, bounded Y and waves, a smooth true curve, a too complex model that really is worse
-  on average, and no cap on model size.
+  on average at its growth rate, which is called risk separation, and no cap on model size.
 - The full statement and proof are on the blog.
 
 Slide 10: Where the project stands
