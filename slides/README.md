@@ -1,7 +1,7 @@
 # Slides
 
-- `rolling_validation_slides_RU.pptx` / `.pdf`: 20-minute video deck (10 slides).
-- `Team3_3min_talk_RU.pptx` / `.pdf`: two-slide class talk.
+- `Team3_Zhao_video_slides.pptx` / `.pdf`: 20-minute video deck (10 slides).
+- `Team3_Zhao_3min_talk.pptx` / `.pdf`: two-slide class talk.
 - `speaking_notes.txt`: rehearsal notes.
 
 ## Where each picture comes from
