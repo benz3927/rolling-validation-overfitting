@@ -10,7 +10,8 @@ Slide 1: When can validation catch mild overfitting?. Target 0:30
 - Hi, I’m Ben Zhao. This is my Regression final project, Open Problem 7.
 - Overfitting is when a model is more complex than the data needs.
 - My question is: can validation tell the right-size model from one that’s a little too complex?
-- And, in short, I find: yes, with enough data. I’ll show a simulation and a draft proof.
+- And, in short, I find: yes, with enough data. I'll show a simulation, and the idea behind a draft
+  proof. The full proof is on the blog.
 
 Slide 2: The open question. Target 1:45
 - [Point to the formula.] A model here is a sum of sine and cosine waves. Each wave is one term.
