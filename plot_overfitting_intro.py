@@ -27,7 +27,7 @@ fig, ax = plt.subplots(1, 3, figsize=(15, 3.1), sharey=True)
 panels = [
     ("Too simple: %d terms" % J_under, "too stiff, misses the shape", [(fit(J_under), AMBER, 2.4, "-")]),
     ("Much too complex: %d terms" % J_over, "wiggles that follow the noise", [(fit(J_over), GRAY, 1.8, "-")]),
-    ("The hard case: %d terms vs %d terms" % (J_opt, J_mild), "right size (blue) and slightly too complex (red) almost coincide",
+    ("The hard case: %d terms vs %d terms" % (J_opt, J_mild), "the two fitted curves almost coincide",
      [(fit(J_opt), BLUE, 2.4, "-"), (fit(J_mild), RED, 2.0, "--")]),
 ]
 for a, (title, sub, curves) in zip(ax, panels):
@@ -35,6 +35,11 @@ for a, (title, sub, curves) in zip(ax, panels):
     a.plot(x, f, color=INK, lw=1.6, alpha=0.9, zorder=2)
     for y, c, lw, ls in curves:
         a.plot(x, y, color=c, lw=lw, ls=ls, zorder=3)
+    if len(curves) == 2:
+        from matplotlib.lines import Line2D
+        a.legend([Line2D([], [], color=BLUE, lw=2.4), Line2D([], [], color=RED, lw=2.0, ls="--")],
+                 ["%d terms: the right size" % J_opt, "%d terms: slightly too complex" % J_mild],
+                 loc="upper center", bbox_to_anchor=(0.5, 1.0), frameon=False, fontsize=12, handlelength=2.2, labelcolor="linecolor")
     a.set_title(title, fontsize=15, fontweight="bold", loc="left", pad=22)
     a.text(0, 1.03, sub, transform=a.transAxes, fontsize=12, color="#444444")
     a.set_ylim(-2.3, 4.2)
