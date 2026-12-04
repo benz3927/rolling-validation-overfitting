@@ -9,10 +9,8 @@ VIDEO SCRIPT
 Slide 1: When can validation catch mild overfitting?
 - Hi, I’m Ben Zhao. For my Regression Analysis project, I worked on Open Problem 7.
 - This project is about validation in regression and machine learning problems.
-- When working on data problems, we usually fit several models first, because we don't know which
-  one is best.
-- Validation is how we choose between them: we check how well each model predicts data it wasn’t
-  trained on, and we pick the one that predicts best.
+- When working on data problems, we usually fit several models, and validation is how we choose
+  between them: we pick the one that best predicts data it wasn't trained on.
 - My question is: can validation help us spot the difference between a good model and a model that’s
   just a little too complex?
 - The short answer is yes, with enough data. I’ll go in three steps: first the problem, then my
