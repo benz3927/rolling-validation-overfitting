@@ -5,7 +5,7 @@ Detailed assumptions and references are under Sources in PowerPoint.
 VIDEO SCRIPT
 ============
 
-Slide 1: When can validation catch mild overfitting?
+Slide 1: When can validation catch mild overfitting?
 - Hi, I’m Ben Zhao. For my Regression Analysis project, I worked on Open Problem 7.
 - This project is about validation in regression and machine learning problems.
 - When working on data problems, we usually fit several models, and validation is how we choose
@@ -14,8 +14,8 @@ Slide 1: When can validation catch mild overfitting?
 - My question is: can validation help us spot the difference between a good model and a model that’s
   just a little too complex?
 - I find that the short answer is yes, with enough data. I will share how I approached this problem
-  step by step: first the problem, then my approach and how I used AI, and then the results. The
-  full proof is on the blog.
+  step by step: first the problem, then my approach, and then the results. At the end, I’ll say how
+  I used AI. The full proof is on the blog.
 
 Slide 2: The open question
 - First, a little about the problem, starting with where the data come from. In this project, I
@@ -80,9 +80,9 @@ Slide 5: The experiment
   curve plus or minus one, decided by a fair coin flip, which is why we see two bands. I used coin-
   flip noise because the theorem needs bounded data.
 - All four models are approximations: they leave out some true waves. More terms reduce that
-  missing-shape error, but add weights to estimate from noisy data. “Too complex” means those
-  extra estimates hurt average prediction for the amount of data available. It doesn’t mean the
-  model has more terms than the truth.
+  missing-shape error, but add weights to estimate from noisy data. “Too complex” means those extra
+  estimates hurt average prediction for the amount of data available. It doesn’t mean the model has
+  more terms than the truth.
 - [Point to the grid.] Each small panel is one model fitted to those same points, with the true
   curve as the dark line. The number above each panel is that model’s average error over many data
   sets. Ten is the best of these four at 1,000 points, at about 0.036, and 16 is at 0.038, only
@@ -91,26 +91,8 @@ Slide 5: The experiment
 - On this one sample, 16 actually fits a little better, so one picture can’t settle it. That’s why I
   repeat every comparison 400 times, with up to 100,000 points, to see whether validation can tell
   the two apart through all that noise.
-- Before the results, a word on how I used AI.
 
-Slide 6: How AI was used and checked
-- I used two AIs. Claude did the reading, the code, the figures and the first draft of the proof,
-  and Codex reviewed the code and the math separately.
-- It worked as a loop: produce something, test it, send back the problems, fix them, and check
-  again. My rule was that every result had to be checked by something that didn’t produce it.
-- That caught real mistakes. One was a rounding bug: 32,768 to the 0.2 should be exactly 8, but the
-  computer got a hair above 8 and rounded up to 9, which gave the model an extra term. We fixed it
-  and reran every simulation.
-- Another was an explanation that assumed the model with the better growth rate is better at every
-  sample size. Exact calculations showed the ranking can flip at small samples.
-- [Point to Checks.] We also checked that no model ever sees the point it predicts, and that the
-  exact formulas match 10,000 separate simulated runs.
-- My part was to keep coming back to the question, push for clearer explanations and pictures, and
-  ask for another review when I wasn’t sure. To be honest, the math was done with AI, and I didn’t
-  work every step by hand.
-- And two AIs agreeing doesn’t make a proof correct, so let’s look at the results that held up.
-
-Slide 7: Validation picks the right size
+Slide 6: Validation picks the right size
 - Now the third step, the results. [Point to the axes.] Along the bottom is the number of data
   points, and up the side is how often validation picks the right size out of 400 runs. Each line
   compares the right size with one other model.
@@ -123,7 +105,7 @@ Slide 7: Validation picks the right size
 - So selection improves with more data, but a graph that stops at 100,000 points can’t tell us what
   happens beyond it. For that, we need to understand why it works.
 
-Slide 8: Noise grows slower than signal
+Slide 7: Noise grows slower than signal
 - That’s the second result: why it works. Look at the gap between the two models’ scores. Its
   average is the signal, which is the right size’s advantage, and the random variation around it is
   the noise. For validation to work, the signal has to beat the noise.
@@ -138,7 +120,7 @@ Slide 8: Noise grows slower than signal
 - So the proof doesn’t need that cancellation. It can bound each noise term on its own. The slopes
   are only a clue, though. These first two results are experiments, and the next slide is the proof.
 
-Slide 9: Validation rejects overfitting
+Slide 8: Validation rejects overfitting
 - The third result is different from the first two. Those were experiments, and this one is a proof.
   I call it a draft theorem. A second AI reviewed it and numerical tests checked its key
   calculations, but that doesn’t verify the whole proof, so expert review is the next step.
@@ -160,10 +142,10 @@ Slide 9: Validation rejects overfitting
 - [Point to Assumptions.] The assumptions are listed on the slide, and the full statement and proof
   are on the blog.
 
-Slide 10: Where the project stands
-- Finally, back to the question: can validation catch mild overfitting? In the simulation, yes, more
-  and more often as the data grow, and the draft proof says the same for this kind of model under
-  its assumptions.
+Slide 9: Where the project stands
+- So, back to the question: can validation catch mild overfitting? In the simulation, yes, more and
+  more often as the data grow, and the draft proof says the same for this kind of model under its
+  assumptions.
 - One approach didn’t work out. I first looked into the cancellation the paper suggested. It shows
   up in the simulations, but I couldn’t build a proof on it. The direct argument gets there without
   needing cancellation.
@@ -172,10 +154,29 @@ Slide 10: Where the project stands
   and the next steps are an expert review, a check on whether this result is already known, and
   trying other kinds of models. So I’m presenting this as progress on the open problem, with the
   proof as a draft.
+- My main lessons: mild overfitting is hard to catch with little data, but it gets easier with more.
+  A simulation shows what happens, and a proof explains why it keeps happening.
+- The proof, code and results are all on the blog. Last, a word on how I used AI.
+
+Slide 10: How AI was used and checked
+- To close, here’s how I used AI. I used two. Claude did the reading, the code, the figures and the
+  first draft of the proof, and Codex reviewed the code and the math separately.
+- It worked as a loop: produce something, test it, send back the problems, fix them, and check
+  again. My rule was that every result had to be checked by something that didn’t produce it.
+- That caught real mistakes. One was a rounding bug: 32,768 to the 0.2 should be exactly 8, but the
+  computer got a hair above 8 and rounded up to 9, which gave the model an extra term. We fixed it
+  and reran every simulation.
+- Another was an explanation that assumed the model with the better growth rate is better at every
+  sample size. Exact calculations showed the ranking can flip at small samples.
+- [Point to Checks.] We also checked that no model ever sees the point it predicts, and that the
+  exact formulas match 10,000 separate simulated runs.
+- My part was to keep coming back to the question, push for clearer explanations and pictures, and
+  ask for another review when I wasn’t sure. To be honest, the math was done with AI, and I didn’t
+  work every step by hand.
 - My main lesson about AI is that telling it to keep going helps it explore, but that isn’t the same
   as checking. A clear explanation can still be wrong, and what caught the mistakes was pictures,
-  feedback and separate calculations.
-- The proof, code and results are all on the blog. Thank you for watching.
+  feedback and separate calculations. Two AIs agreeing doesn’t make a proof correct, which is why
+  expert review is the next step. Thank you for watching.
 
 3-MINUTE CLASS TALK
 ===================
