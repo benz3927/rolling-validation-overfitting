@@ -8,9 +8,10 @@ VIDEO SCRIPT
 
 Slide 1: When can validation catch mild overfitting?
 - Hi, I’m Ben Zhao. For my Regression Analysis project, I worked on Open Problem 7.
-- This project is about validation. That just means testing a model on data it hasn’t seen. You hold
-  some of your data back, train the model on the rest, and then check how well it predicts the part
-  you held back.
+- This project is about validation, which just means testing a model on data it hasn’t seen yet.
+  When you train a model, you typically split your data into a training set and a validation set.
+  You hold the validation set back, train the model on the rest, and then check how well it predicts
+  the part you held back.
 - My question is: can validation tell a good model from one that’s just a little too complex?
 - The short answer is yes, if you have enough data. I’ll show an experiment and the idea behind a
   draft proof. The full proof is on the blog.
@@ -31,16 +32,20 @@ Slide 2: The open question
 - First, here’s how rolling validation works.
 
 Slide 3: Weighted rolling validation
-- Rolling validation is the same idea, done one point at a time. Fit on the points you have, predict
-  the next point, and square the error. Then add that point to the data and repeat.
+- Rolling validation is the same idea, done one point at a time. Ordinary cross-validation splits a
+  fixed data set into chunks. Rolling validation is for data that arrive one point at a time. Fit on
+  the points you have, predict the next point, and square the error. Then add that point to the data
+  and repeat.
 - This is the online setting. Data come in one point at a time, and the points are random. I don’t
   choose them.
 - [Point to the diagram.] Blue points are already used for fitting. The red point is the next one.
   The model has to predict it before it sees the answer. So every prediction is a fair test.
 - [Point to the formula.] The score adds up all those squared errors. A smaller score means better
   predictions, so we pick the model with the smaller score.
-- The weight makes later errors count more. I use xi equals one, so the error on point i is
-  multiplied by i. And I start scoring after the first 100 points.
+- The weight makes later errors count more. Why? Early predictions are made when the model has very
+  little data, so they’re noisy. The weight makes the later, better-trained predictions count more.
+  I use xi equals one, so the error on point i is multiplied by i. And I start scoring after the
+  first 100 points.
 - One more thing. A model here isn’t fixed. It’s allowed to add terms as more data come in. So next,
   the models.
 
@@ -62,8 +67,9 @@ Slide 4: Models: curves made of waves
   decide. That doesn’t mean the method fails. It just means this proof doesn’t cover it.
 
 Slide 5: The experiment
-- So I ran an experiment where I know the truth. [Point left.] I picked the true curve myself. That
-  means I can measure exactly how wrong each model is.
+- So I ran an experiment where I know the truth. With real data you never know the true curve, so
+  you can’t measure exact errors. In a simulation I can. [Point left.] I picked the true curve
+  myself. That means I can measure exactly how wrong each model is.
 - [Point to the middle.] The method doesn’t see that curve. It only sees these 1,000 points. Each
   one is the curve plus one or minus one, by a fair coin flip. That’s why you see two bands, with
   the true curve halfway between them.
@@ -73,7 +79,8 @@ Slide 5: The experiment
   the truth. 4 terms is too stiff. 32 terms wiggles. 10 and 16 look almost the same.
 - The number above each panel is that model’s average error over many data sets. It’s not the error
   of the one curve drawn here. It’s about 0.036 for 10 terms and 0.038 for 16. So 16 is only about 4
-  percent worse.
+  percent worse. So the question is: can validation spot a 4 percent difference through all that
+  noise?
 - On this one sample, 16 actually happens to fit a little better. So one picture can’t settle it.
   That’s why I repeat every comparison 400 times, with up to 100,000 points.
 - Before the results, a word on how I used AI.
