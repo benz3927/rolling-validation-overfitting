@@ -18,14 +18,17 @@ Slide 1: When can validation catch mild overfitting?
   then my approach and how I used AI, and then the results. The full proof is on the blog.
 
 Slide 2: The open question
-- First, a little about the problem, starting with the models we fit. [Point to the formula.] Each
-  model is a regression with sine and cosine waves as the predictors, and each wave is one term.
-  More terms give a more flexible curve, but also more things to estimate from noisy data.
-- [Point to the pictures.] In each picture, the colored line is a fitted model and the dark line is
-  the true curve. The true curve is also made of waves, but it has 400 of them, getting smaller and
-  smaller, so none of the models we fit matches it exactly. The question is how many waves are worth
-  fitting. [Left picture.] With only 4 terms, the model is too simple to bend with the curve, so it
-  misses the shape. [Middle.] With 32 terms, it has so many that it bends to follow the noise.
+- First, a little about the problem, starting with where the data come from. In this project, I
+  chose a true curve. [Point to the top formula.] It’s a sum of about 400 sine and cosine waves that
+  get smaller and smaller, and each data point Y is that curve plus or minus one, which is the
+  noise. [Point to the pictures.] The true curve is the dark line in each picture.
+- [Point to the second formula.] The models we fit are built the same way, as a regression with sine
+  and cosine waves as the predictors, but with far fewer terms, so none of them matches the true
+  curve exactly. Each wave is one term. More terms give a more flexible curve, but also more things
+  to estimate from noisy data, so the question is how many waves are worth fitting. In the pictures,
+  the colored line is the fitted model.
+- [Left picture.] With only 4 terms, the model is too simple to bend with the curve, so it misses
+  the shape. [Middle.] With 32 terms, it has so many that it bends to follow the noise.
 - [Right.] The hard case is 10 terms against 16, where the two curves are almost the same.
 - Both models get better with more data, but the bigger one improves more slowly. That’s what I mean
   by mild overfitting.
@@ -157,10 +160,15 @@ Slide 9: Validation rejects overfitting
   more slowly.
 - The hard part is that every refit reuses the same data, so the errors are linked from step to
   step, and we can’t treat them as independent.
-- Two tools handle that. Bessel’s inequality shows that the link between the coefficient errors is
-  weak enough. What’s left has mean zero at each step given the past, which is called a martingale,
-  and the proof bounds how much it varies.
-- Then Chebyshev’s inequality turns those bounds into a bound on the chance of a wrong pick, with no
+- Two tools handle that. The first is Bessel’s inequality. It says that along perpendicular axes,
+  the squared coordinates can never add up to more than the squared length, and the proof uses it to
+  show the link between the coefficient errors stays small, however many terms the model has. The
+  second is that what’s left is a martingale: a running total where each new step averages to zero
+  given everything before, like winnings from betting on a fair coin. Each new point in the score is
+  fresh, so its random part averages to zero, and that makes the total’s variance easy to add up and
+  bound.
+- Then Chebyshev’s inequality, which says a quantity rarely lands far from its average when its
+  variance is small, turns those bounds into a bound on the chance of a wrong pick, with no
   cancellation needed.
 - [Point to Assumptions.] The assumptions are on the slide: independent data from the same
   distribution, bounded Y and waves, a smooth true curve, a too complex model that really is worse
