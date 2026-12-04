@@ -14,19 +14,20 @@ Slide 1: When can validation catch mild overfitting?
   meaning data it wasn't trained on.
 - My question is: can validation help us spot the difference between a good model and a model that’s
   just a little too complex?
-- I find that the short answer is yes, with enough data. I’ll go in three steps: first the problem,
-  then my approach and how I used AI, and then the results. The full proof is on the blog.
+- I find that the short answer is yes, with enough data. I will share how I approached this problem
+  step by step: first the problem, then my approach and how I used AI, and then the results. The
+  full proof is on the blog.
 
 Slide 2: The open question
 - First, a little about the problem, starting with where the data come from. In this project, I
-  chose a true curve. [Point to the top formula.] It’s a sum of about 400 sine and cosine waves that
-  get smaller and smaller, and each data point Y is that curve plus or minus one, which is the
-  noise. [Point to the pictures.] The true curve is the dark line in each picture.
+  chose a true curve. [Point to the top formula.] It’s a sum of about 400 sine and cosine waves,
+  each one wiggling faster and with a smaller height than the last, and each data point Y is that
+  curve plus or minus one, which is the noise. [Point to the pictures.] The true curve is the dark
+  line in each picture.
 - [Point to the second formula.] The models we fit are built the same way, as a regression with sine
   and cosine waves as the predictors, but with far fewer terms, so none of them matches the true
   curve exactly. Each wave is one term. More terms give a more flexible curve, but also more things
-  to estimate from noisy data, so the question is how many waves are worth fitting. In the pictures,
-  the colored line is the fitted model.
+  to estimate from noisy data. In the pictures, the colored line is the fitted model.
 - [Left picture.] With only 4 terms, the model is too simple to bend with the curve, so it misses
   the shape. [Middle.] With 32 terms, it has so many that it bends to follow the noise.
 - [Right.] The hard case is 10 terms against 16, where the two curves are almost the same.
@@ -46,9 +47,9 @@ Slide 3: Weighted rolling validation
 - This is called the online setting. The points arrive at random, and I don’t choose them.
 - [Point to the diagram.] The blue points are already used for fitting, and the red one is next. The
   model predicts it before seeing the answer, so every prediction is a fair test.
-- [Point to the formula.] Inside the brackets, f-hat with i minus 1 is the model fitted on the first
-  i minus 1 points, so f-hat of X i is its prediction for point i, and Y i is the actual value. The
-  score adds up those squared prediction errors, and we pick the model with the smaller score.
+- [Point to the formula.] Inside the brackets is the prediction for point i, from the model fitted
+  on the first i minus 1 points, minus the actual value Y i. The score adds up those squared errors,
+  and we pick the model with the smaller score.
 - The formula also has a weight. Early predictions come from very little data, so they’re noisy, and
   the weight makes later, better-trained predictions count more. I use xi equal to one, so the error
   on point i is multiplied by i, and scoring starts after the first 100 points, which is the warm-up
@@ -63,27 +64,24 @@ Slide 4: Models: curves made of waves
 - [Point to the first formula.] Each wave has a coefficient, theta j, which says how much of that
   wave is in the curve. Its estimate, theta-hat, is the average of Y times the wave over the m data
   points, and the fitted curve adds up the first J waves with those coefficients. [Point to the
-  second formula.] These are the waves themselves: a constant, then cosines and sines. The square
-  root of two scales each wave to size one.
+  second formula.] These are the waves themselves.
 - That works because the waves are orthonormal. Like perpendicular axes, each coordinate can be read
   off on its own, so each coefficient gets its own average.
 - J is how many waves we keep.
 - With m training points, the right size grows like m to the one third, and the slightly too complex
   one grows faster, like m to the 0.4. On the slide, that exponent is called alpha. At 1,000 points,
   that’s 10 terms against 16.
-- Why m to the one third? Each extra term captures a bit more of the true shape, but it adds noise,
-  because its coefficient is estimated from noisy data. The error from missing shape shrinks like
-  one over J squared, and the error from noise grows like J over m. They balance when J is about m
-  to the one third, which gives the smallest total error. With m to the 0.4 terms, the noise part is
-  bigger, so the error still shrinks, but more slowly. By right size I mean this best growth rate,
-  which isn’t always the best exact number at every sample size.
+- Why m to the one third? Each extra term captures a bit more of the true shape, but adds noise,
+  because its coefficient is estimated from noisy data. These two errors balance when J is about m
+  to the one third. With m to the 0.4 terms, the noise part is bigger, so the error still shrinks,
+  but more slowly. By right size I mean this best growth rate, which isn’t always the best exact
+  number at every sample size.
 - [Point to the bottom formula.] Back to the open problem: this is where the paper’s proof stops.
-  Their theorem uses two rates. The rate a says how fast a model’s error shrinks, and the rate b
-  says how little the fit moves when one data point is swapped out. The theorem needs b to be
-  strictly bigger than one half plus a over two. For the slightly too complex model, a is 1 minus
-  alpha, which is 0.6, and b is 1 minus alpha over 2, which is 0.8. One half plus a over two is also
-  0.8, so the two sides are equal, not bigger. That doesn’t mean the method fails, only that theory
-  alone can’t answer the question yet.
+  Their theorem uses two rates: a says how fast a model’s error shrinks, and b says how little the
+  fit moves when one data point is swapped out. It needs b to be strictly bigger than one half plus
+  a over two. For the slightly too complex model, a is 0.6 and b is 0.8, and one half plus a over
+  two is also 0.8. So the two sides are equal, not bigger. That doesn’t mean the method fails, only
+  that theory alone can’t answer the question yet.
 
 Slide 5: The experiment
 - That brings us to the second step, my approach: an experiment where I know the truth. With real
@@ -96,19 +94,16 @@ Slide 5: The experiment
   curve halfway between them.
 - I used coin-flip noise because the theorem needs bounded data, meaning values that can’t get
   arbitrarily large.
-- A word on the settings. The basic setup follows what the problem suggests, and a few choices were
-  mine. The 400-term true curve is a finite stand-in for a curve with infinitely many terms. The
-  models never reach 400 terms in this experiment, and a rerun with 1,200 terms gave the same
-  picture. The exponent 0.4 gives a model close to the right size, which makes the comparison hard.
-  And I used far more data than the problem’s examples, because the gap between 10 and 16 terms is
-  so small.
+- A word on the settings. The setup follows what the problem suggests, with a few choices of my own.
+  The 400-term true curve stands in for a curve with infinitely many terms, and a rerun with 1,200
+  terms gave the same picture. I also used far more data than the problem’s examples, because the
+  gap between 10 and 16 terms is so small.
 - [Point to the grid.] Each small panel is one model fitted to those same points, with the true
   curve as the dark line. As before, 4 terms is too simple, 32 wiggles with the noise, and 10 and 16
   look almost the same.
-- The number above each panel is that model’s average error, meaning the average squared distance
-  between the fitted curve and the true curve, taken over many data sets. It’s not the error of the
-  one curve drawn here. It’s about 0.036 for 10 terms and 0.038 for 16, so 16 is only about 4
-  percent worse.
+- The number above each panel is that model’s average error: the squared distance between fitted and
+  true curve, averaged over many data sets, not the error of the one curve drawn here. It’s about
+  0.036 for 10 terms and 0.038 for 16, so 16 is only about 4 percent worse.
 - On this one sample, 16 actually fits a little better, so one picture can’t settle it. That’s why I
   repeat every comparison 400 times, with up to 100,000 points, to see whether validation can spot a
   4 percent difference through all that noise.
@@ -124,10 +119,9 @@ Slide 6: How AI was used and checked
   model one extra term, so we fixed it and reran every simulation.
 - Another was an explanation that assumed the model with the better growth rate is better at every
   sample size. Exact calculations showed the ranking can flip at small samples.
-- The other two on the slide were a summary that overstated some growth rates and a proof draft with
-  an assumption it didn’t need, and both were fixed in review. [Point to Checks.] We also checked
-  that no model ever sees the point it predicts, that the pieces of the score add back up to the
-  exact total, and that the exact variance formulas match 10,000 separate simulated runs.
+- The other two on the slide were fixed in review as well. [Point to Checks.] We also checked that
+  no model ever sees the point it predicts, that the pieces of the score add back up exactly, and
+  that the exact variance formulas match 10,000 separate simulated runs.
 - My part was to keep coming back to the question, push for clearer explanations and pictures, and
   ask for another review when I wasn’t sure. To be honest, the math was done with AI, and I didn’t
   work every step by hand.
@@ -160,8 +154,7 @@ Slide 8: Noise grows slower than signal
   slide means the difference between the two models.
 - [Point to the graph.] The red line is the signal, the dashed lines show the size of each noise
   term as a standard deviation, and the black line is all three combined. Both axes are on a log
-  scale, so a line’s slope is its growth rate: a slope of 1.6 means it grows roughly like n to the
-  1.6.
+  scale, so a line’s slope is its growth rate.
 - The signal has a slope of 1.6, and the noise terms about 1.0, 1.24 and 1.27, so over this range
   the signal grows faster than every one of them.
 - The paper guessed the noise terms would cancel each other. They do, but only a little, taking off
@@ -174,12 +167,11 @@ Slide 9: Validation rejects overfitting
   checked it yet.
 - [Point to In words.] It says that as the data grow, the chance that validation picks the too
   complex model goes to zero.
-- [Point to the formula.] Here n is the number of data points, g is the right-size model with about
-  m to the beta terms, and h is the too complex one with about m to the alpha terms. In my
-  experiment beta is one third and alpha is 0.4. The left side is the chance that h gets an equal or
-  better score, and the right side, with C just a constant, is an upper bound that shrinks to zero.
-  With alpha equal to 0.4, it shrinks roughly like n to the minus 0.4. It doesn’t give the exact
-  chance at a small sample.
+- [Point to the formula.] Here n is the number of data points, g is the right-size model, and h is
+  the too complex one. In my experiment their exponents, beta and alpha, are one third and 0.4. The
+  left side is the chance that h gets an equal or better score, and the right side, with C just a
+  constant, is an upper bound that shrinks to zero. With alpha equal to 0.4, it shrinks roughly like
+  n to the minus 0.4. It doesn’t give the exact chance at a small sample.
 - The proof follows the last slide: the right size’s advantage keeps growing, while the noise grows
   more slowly.
 - The hard part is that every refit reuses the same data, so the errors are linked from step to
@@ -188,9 +180,8 @@ Slide 9: Validation rejects overfitting
   the squared coordinates can never add up to more than the squared length, and the proof uses it to
   show the link between the coefficient errors stays small, however many terms the model has. The
   second is that what’s left is a martingale: a running total where each new step averages to zero
-  given everything before, like winnings from betting on a fair coin. Each new point in the score is
-  fresh, so its random part averages to zero, and that makes the total’s variance easy to add up and
-  bound.
+  given everything before, like winnings from betting on a fair coin. That makes its variance easy
+  to add up and bound.
 - Then Chebyshev’s inequality, which says a quantity rarely lands far from its average when its
   variance is small, turns those bounds into a bound on the chance of a wrong pick, with no
   cancellation needed.
