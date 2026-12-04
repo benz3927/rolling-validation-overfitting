@@ -110,15 +110,15 @@ Slide 8: Noise grows slower than signal
   The noise is the random part around it.
 - For validation to work, the signal has to beat the noise.
 - I split the noise into three sources. A is where the next point happens to land. B is how much the
-  fitted model’s error varies. C is the noise in the data itself.
-- [Point to the graph.] The red line is the signal. The other lines are the three noise sources.
-  Both axes are on a log scale, so a steeper line means faster growth.
+  fitted model’s error varies. C is the data noise interacting with prediction error.
+- [Point to the graph.] The red line is the signal. The other lines show the standard deviations of
+  the noise terms. Both axes are on a log scale, so a steeper line means faster growth.
 - The signal has slope 1.6. The noise sources have slopes 1.0, 1.24 and 1.27. So the signal grows
   faster than every one of them.
 - The paper guessed that the noise terms cancel each other. They do, a little. That takes off 20 to
   35 percent of the variance.
-- But that’s not why it works. Each noise term is already slower than the signal on its own. That’s
-  the idea for the proof. These slopes are a clue, not a proof.
+- The proof doesn’t need that cancellation. The graph suggests bounding each noise term on its own.
+  The slopes motivate the idea, but the proof needs separate mathematical bounds.
 
 Slide 9: Validation rejects overfitting
 - This is the draft theorem. It’s a draft. No expert has checked it yet.
@@ -135,9 +135,9 @@ Slide 9: Validation rejects overfitting
   its variance can be bounded.
 - Then Chebyshev’s inequality turns that into a bound on the chance of a wrong pick. No cancellation
   is needed anywhere.
-- [Point to Assumptions.] The assumptions are on the slide: independent data, bounded Y, a bounded
-  orthonormal basis, a smooth true curve, and model sizes with no cap. It holds for any fixed
-  weight.
+- [Point to Assumptions.] These include independent, identically distributed data, bounded Y and an
+  orthonormal basis with bounded functions, smoothness, risk separation, a fixed warm-up, and
+  model sizes with no cap. The weight is fixed and nonnegative.
 - The full statement and proof are on the blog.
 
 Slide 10: Where the project stands
