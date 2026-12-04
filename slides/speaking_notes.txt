@@ -79,12 +79,15 @@ Slide 5: The experiment
 - [Point to the middle.] The method never sees that curve, only these 1,000 points. Each one is the
   curve plus or minus one, decided by a fair coin flip, which is why we see two bands. I used coin-
   flip noise because the theorem needs bounded data.
+- All four models are approximations: they leave out some true waves. More terms reduce that
+  missing-shape error, but add weights to estimate from noisy data. “Too complex” means those
+  extra estimates hurt average prediction for the amount of data available. It doesn’t mean the
+  model has more terms than the truth.
 - [Point to the grid.] Each small panel is one model fitted to those same points, with the true
   curve as the dark line. The number above each panel is that model’s average error over many data
-  sets. With too few terms, the error is mostly missing shape, and with too many, it’s mostly noise,
-  so the error is lowest in between. Ten is the best of these four at 1,000 points, at about 0.036,
-  and 16 is at 0.038, only about 4 percent worse. By “right size” I mean the growth rule, not the
-  exact best size at every sample.
+  sets. Ten is the best of these four at 1,000 points, at about 0.036, and 16 is at 0.038, only
+  about 4 percent worse. By “right size” I mean the growth rule, not the exact best size at every
+  sample.
 - On this one sample, 16 actually fits a little better, so one picture can’t settle it. That’s why I
   repeat every comparison 400 times, with up to 100,000 points, to see whether validation can tell
   the two apart through all that noise.
