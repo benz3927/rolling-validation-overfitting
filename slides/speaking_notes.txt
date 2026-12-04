@@ -50,22 +50,23 @@ Slide 3: Weighted rolling validation
   the models.
 
 Slide 4: Models: curves made of waves
-- Each model draws a curve by adding waves. A flat line first, then cosines and sines. Slow waves
-  give the broad shape. Fast waves give the fine wiggles.
+- Each model draws a curve by adding waves. This kind of model is called a projection estimator. A
+  flat line first, then cosines and sines. Slow waves give the broad shape. Fast waves give the fine
+  wiggles.
 - [Point to the first formula.] Each wave has a coefficient. That’s how much of that wave is in the
   curve. I estimate it with a simple average over the data.
 - That simple average works because the waves are orthonormal. Think of perpendicular axes: we can
   read off each coordinate on its own. So each coefficient gets its own average.
 - J is how many waves we keep. Too few and the curve is too stiff. Too many and it’s too noisy.
 - Here m is the number of training points. The right size grows like m to the one third. The
-  slightly too complex one grows faster, like m to the 0.4. At 1,000 points that’s 10 terms against
-  16.
+  slightly too complex one grows faster, like m to the 0.4. On the slide that exponent is called
+  alpha. At 1,000 points that’s 10 terms against 16.
 - By right size I mean the best growth rate. It doesn’t have to be the best exact number at every
   sample size.
 - [Point to the bottom formula.] Now, back to the open problem. Here’s where the paper’s proof
   stops. It needs one number to be strictly bigger than another. For my model the two are equal.
-  Both are 0.8. So the proof can’t decide. That doesn’t mean the method fails. It just means this
-  proof doesn’t cover it. So theory alone can’t answer the question.
+  With alpha equal to 0.4, both are 0.8. So the proof can’t decide. That doesn’t mean the method
+  fails. It just means this proof doesn’t cover it. So theory alone can’t answer the question.
 
 Slide 5: The experiment
 - That brings us to the second step, my approach. I ran an experiment where I know the truth. With
@@ -96,8 +97,10 @@ Slide 6: How AI was used and checked
   point error sometimes gave a model one extra term. We fixed it and reran the simulations.
 - Another was in an explanation. It assumed the model with the better growth rate is better at every
   sample size. Exact calculations showed that isn’t true. The ranking can flip at small samples.
-- Other checks were refitting without the test point, adding the pieces of the score back together,
-  and comparing exact variance formulas with a separate set of 10,000 simulated runs.
+- Two smaller ones are on the slide: a summary overstated some growth rates, and the first proof
+  draft had an assumption it didn’t need. Both were caught in review and fixed. Other checks were
+  refitting without the test point, adding the pieces of the score back together, and comparing
+  exact variance formulas with a separate set of 10,000 simulated runs.
 - My part was to keep coming back to the question, push for clearer explanations and pictures, and
   ask for another review when I wasn’t sure. To be honest, the math was done with AI. I didn’t work
   every step by hand.
@@ -125,9 +128,11 @@ Slide 8: Noise grows slower than signal
   variation around that average.
 - For validation to work, the signal has to beat the noise.
 - I split the noise into three sources. A is where the next point happens to land. B is how much the
-  fitted model’s error varies. C is the data noise mixing with the prediction error.
-- [Point to the graph.] The red line is the signal. The other lines show how big each noise term is,
-  as a standard deviation. Both axes are on a log scale, so a steeper line means faster growth.
+  fitted model’s error varies. C is the data noise mixing with the prediction error. On the slide
+  they have a delta in front, which means the difference between the two models.
+- [Point to the graph.] The red line is the signal. The dashed lines show how big each noise term
+  is, as a standard deviation. The black line is all three combined. Both axes are on a log scale,
+  so a steeper line means faster growth.
 - The signal has slope 1.6. The noise terms have slopes of about 1.0, 1.24 and 1.27. So over this
   range, the signal grows faster than every one of them.
 - The paper guessed that the noise terms cancel each other. They do, a little. That takes off 20 to
@@ -139,9 +144,10 @@ Slide 9: Validation rejects overfitting
 - Then the third result, the draft theorem. It’s a draft. No expert has checked it yet.
 - [Point to In words.] It says: as the data grow, the chance that validation picks the too complex
   model goes to zero.
-- [Point to the formula.] Here n is the number of data points. The left side is the chance that the
-  too complex model gets an equal or better score. The right side is an upper bound that shrinks to
-  zero. It doesn’t give the exact chance at a small sample.
+- [Point to the formula.] Here n is the number of data points. On the slide, g is the right-size
+  model and h is the too complex one. The left side is the chance that h gets an equal or better
+  score. C is just a constant. The right side is an upper bound that shrinks to zero. It doesn’t
+  give the exact chance at a small sample.
 - The proof follows the last slide. The right size’s advantage keeps growing, and the noise grows
   more slowly.
 - The hard part is that every refit reuses the same data. So the errors are linked from one step to
