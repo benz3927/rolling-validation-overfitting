@@ -9,11 +9,11 @@ The same notes are inside the PowerPoint files, under each slide.
 Slide 1: When can validation catch mild overfitting?. Target 0:30
 - Hi, I’m Ben Zhao. This is my Regression final project, Open Problem 7.
 - Overfitting is when a model is more complex than the data needs.
-- My question: can validation tell the right-size model from one that’s a little too complex?
-- Short answer: yes, with enough data. I’ll show a simulation and a draft proof.
+- My question is: can validation tell the right-size model from one that’s a little too complex?
+- And, in short, I find: yes, with enough data. I’ll show a simulation and a draft proof.
 
 Slide 2: The open question. Target 1:45
-- [Point to the formula.] A model here is a sum of waves. Each wave is one term.
+- [Point to the formula.] A model here is a sum of sine and cosine waves. Each wave is one term.
 - [Left picture.] 4 terms: too simple. It misses the shape.
 - [Middle.] 32 terms: too complex. It follows the noise.
 - [Right.] The hard case: 10 terms, the right size, against 16. They look the same.
@@ -22,11 +22,12 @@ Slide 2: The open question. Target 1:45
 - I found it does work, given enough data.
 
 Slide 3: Weighted rolling validation. Target 1:45
-- Validation means testing a model on data it hasn’t seen.
-- Rolling validation: predict the next point, square the error, then add the point to the training
-  data. Repeat.
-- [Point to the formula.] RV adds up those squared errors. Later points count more.
-- The smaller score wins.
+- This is the online setting: data arrive one point at a time, and the model updates after each one.
+- That’s different from class, where we split the data once into training and test sets.
+- [Point to the diagram.] Blue points are used to fit the model. The red point is the next one. The
+  model predicts it, we square the error, and then that point turns blue. Repeat.
+- [Point to the formula.] RV adds up those squared errors. Errors on later points count more.
+- A smaller score means smaller errors. So we pick the model with the smaller score.
 
 Slide 4: Models: curves made of waves. Target 2:00
 - Each model is a curve made by adding waves: a flat line, then cosines and sines.

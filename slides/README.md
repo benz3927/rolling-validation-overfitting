@@ -11,6 +11,7 @@ Run every command from the repository root.
 | Picture on the slides | File | Made by |
 |---|---|---|
 | Underfit, overfit and the hard case (video slide 2) | `figures/overfitting_intro.png` | `python3 plot_overfitting_intro.py` |
+| How rolling validation uses the data (video slide 3) | `figures/rolling_scheme.png` | `python3 plot_rolling_scheme.py` |
 | True curve and data (video slide 5) | `figures/experiment_setup.png` | `python3 plot_experiment_setup.py` |
 | Selection graph with plain labels (video slide 7, talk slide 2) | `slides/talk_plot.png` | `python3 slides/plot_talk_figure.py` (reads `summary.json`) |
 | Signal against noise (video slide 8) | `slides/signal_vs_fluctuation.png` | `python3 plot_results.py results.json` writes `figures/signal_vs_fluctuation.png`; then `cp figures/signal_vs_fluctuation.png slides/` |
