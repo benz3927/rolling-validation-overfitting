@@ -1,0 +1,101 @@
+REGRESSION PRESENTATION: SPEAKING CUES
+Timings are rehearsal targets, not measured speaking durations.
+Explain each figure before moving to the next slide.
+
+20-MINUTE VIDEO
+===============
+
+Slide 1: When can validation catch mild overfitting?
+- (0:30) Opening: Can validation tell a good model from one that is only slightly too complex?
+- The existing theorem stops at this comparison. This project combines simulation with a direct draft proof.
+- Road map: explain the method, show what happens in the experiment, then explain why the proof can avoid cancellation.
+
+Slide 2: Weighted rolling validation
+- (2:00) Start with one point: fit on the past, predict the next point, score the squared error, then add that point to training.
+- Point to the i−1 subscript: the fit cannot use the point on which it is being tested.
+- RV adds these errors. Smaller is better. With ξ = 1, later errors count more. The fixed burn-in lets each model start with some training data.
+- We compare growing model sequences, each refitted as more data arrive. No permanent test set is needed.
+- Transition: What kinds of models are we comparing?
+
+Slide 3: The projection estimator
+- (1:30) A basis function is a building block for the fitted curve. The constant is flat. Sine and cosine pairs add waves, from slow to fast.
+- Point to k: increasing k adds finer wiggles. The square root of 2 makes the average squared size of each wave equal to one under uniform X.
+- Orthonormality means average products of different functions are zero. It does not mean the waves never overlap. The coefficient estimates can still be correlated.
+- J is the number of retained terms, including the constant. The sample-average formula estimates each coefficient separately. This is not an empirical least-squares fit.
+- For s = 1, balancing a squared-bias upper bound O(J^−2) with a variance upper bound O(J/m) gives the reference rule J about m^(1/3). The mild overfitter grows as m^0.4.
+- Reference means optimal growth rate under these assumptions. It need not have the smallest error at every finite sample.
+
+Slide 4: Where the theorem stops
+- (2:00) Point to the strict inequality. The published sufficient condition compares risk decay with stability under replacing one observation.
+- The mild overfitter still improves as data arrive, but more slowly than the reference sequence.
+- For this overfitter the available exponents put us exactly at equality. The theorem gives no conclusion here. That is a limitation of the theorem, not evidence that validation fails.
+- The paper suggests cancellation as a possible explanation for its successful simulations.
+- Our question has two parts: Does selection become consistent in this projection setting, and does the proof need cancellation?
+
+Slide 5: What the data and fits look like
+- (2:00) Read the panels from left to right. Left: the true curve chosen for a controlled experiment. Middle: observations with independent noise of plus or minus one.
+- The dark curve in the middle panel is for the reader. The method sees only the data points.
+- Right: the fitted curves. The four-term model is too stiff. The 120-term fit illustrates heavy overfitting and is not one of the selection candidates.
+- The 10-term reference and the 16-term mild overfit nearly coincide. On this particular sample the 16-term fit is slightly closer to the truth.
+- The selection experiment compares reference exponent 1/3 against exponents 0.2, 0.4 and 0.5, one at a time. At 1,000 training points these have 10, 4, 16 and 32 terms.
+- Design: uniform X, sample-average trigonometric coefficients, 400 independent trajectories, burn-in 100, ξ = 1, sample sizes through 100,000, and a 400-term cap.
+- Transition: A single fitted picture cannot measure reliable selection. We repeat the experiment.
+
+Slide 6: wRV picks the right model
+- (3:00) Start with the axes: sample size horizontally, frequency of selecting the reference model vertically. Each curve is a separate pairwise comparison over 400 simulated trajectories.
+- Point to the red curve: about 60% at 1,000 points and 95% at 100,000. These are selection frequencies, not prediction accuracy.
+- Point to the table: the mild overfit has 16 terms compared with 10 for the reference. Their predictions are close, so distinguishing their expected scores takes more data.
+- The 4-term and 32-term alternatives are easier in this simulation. Distance in term count does not by itself determine prediction quality in general.
+- Right size means the rate-optimal reference sequence. It does not mean the best fit on every sample. The shaded band is a 95% Wilson interval.
+- The comparison uses cumulative prediction scores, not just the final fitted curves. More data provide more scored predictions as well as better fits.
+- Transition: Improved selection is evidence over this finite range. To understand consistency, compare the expected score gap with its random fluctuations.
+
+Slide 7: Noise grows slower than signal
+- (2:30) Signal means the expected score of the overfitter minus the expected score of the reference. A positive gap favors the reference.
+- There are three fluctuation terms. Δ means alternative minus reference. A comes from where test points fall, B from variation in the fitted model’s integrated risk, and C from the interaction with observation noise.
+- The score gap is signal + ΔA + ΔB − ΔC. The graph compares the signal with standard deviations, all on logarithmic axes.
+- Point to the slopes: signal about 1.60, versus 1.00, 1.24 and 1.27 for the component standard deviations. A larger slope here means faster growth over the fitted range.
+- Cancellation reduces variance by about 20–35% in this main comparison. The reduction is roughly stable over the sample sizes tested. That does not establish its asymptotic behavior.
+- The useful clue is that every component grows more slowly than the signal in this run. The proof must establish bounds that hold beyond the simulated checkpoints.
+
+Slide 8: wRV rejects the overfitter
+- (3:30) Read the conclusion first: under the stated projection-estimator assumptions, the chance of giving the overfitter an equal or lower score tends to zero.
+- The weight ξ can be any fixed nonnegative value. This is not a guarantee for a weight that changes with n.
+- Proof idea: write the score gap as its positive expected advantage plus centered fluctuations. Show that the standard deviations of those fluctuations grow more slowly than the advantage.
+- The hard term is variation in fitted risk, because successive fits share training data. For projection estimators it is a sum of squared coefficient errors.
+- A fourth-moment calculation and Bessel’s inequality bound the sum of squared coefficient covariances. This controls dependence across coefficients without assuming independence.
+- The remaining terms are martingale differences: each has conditional mean zero given the past. Variance bounds, not mean zero alone, control their total size.
+- Chebyshev’s inequality then bounds the chance that a random fluctuation overturns the expected advantage. No favorable cancellation is needed.
+- Scope: uncapped projection sequences under boundedness, smoothness and risk separation. The finite experiment has a cap and is separate from the asymptotic proof. The result does not cover arbitrary estimators.
+- Transition: Because AI assisted with this argument, checking the work is part of the project.
+
+Slide 9: How AI was used and checked
+- (1:30) Claude assisted with reading, code, figures and the first proof draft. Codex separately reviewed the implementation and mathematical arguments.
+- Concrete example: floating-point arithmetic put an exact power slightly above its integer value. Applying a ceiling added an unwanted term. The rule was fixed and the simulations rerun.
+- Another check separated current risk from cumulative validation risk. That corrected the initial explanation of the smoother-truth experiment.
+- Exact finite-model moment calculations and a separate 10,000-trajectory run checked variance and covariance formulas. Numeric agreement supports these calculations but cannot certify an asymptotic proof.
+- Explain what you personally did: requested clearer explanations, inspected figures, returned to the course question and asked for cross-checks. Do not present AI calculations as your own manual derivations.
+
+Slide 10: Where the project stands
+- (1:30) Answer the opening question: simulations show improving selection, and a direct draft proof establishes consistency for the specified projection setting.
+- Answer the cancellation question: partial cancellation occurs in the experiments, but the direct proof does not rely on it.
+- The remaining work is independent expert review and a fuller novelty check. The argument stays a draft.
+- Personal lesson: repeated questions helped explore ideas, but stronger claims still needed checks. Agreement between two AI systems is not a guarantee.
+- Close with the blog and code: benz3927.github.io/rolling-validation-overfitting.
+
+3-MINUTE CLASS TALK
+===================
+
+Slide 1: Catching mild overfitting
+- (1:15) Question: can validation reject a model that has only slightly too many terms?
+- Our curves use a constant plus sine and cosine waves. J counts the retained terms and grows with the amount of training data.
+- At 1,000 points the reference uses 10 terms, compared with 4, 16 or 32. Reference means the optimal growth rate under the smoothness assumptions, not best at every finite sample.
+- Rolling validation predicts each point before training on it, then adds the squared errors. In this experiment later predictions receive more weight.
+- The published theorem handles the underfitting example but is inconclusive for this mild overfitter. Our project investigates that gap.
+
+Slide 2: What I found
+- (1:45) Point to the red curve: selection of the reference rises from 60% to about 95% over 400 simulated runs. This is selection frequency, not prediction accuracy.
+- In this simulation the much smaller and much larger alternatives are easier. Term-count distance alone is not a general measure of model quality.
+- Proof idea: the reference’s expected score advantage grows faster than the random fluctuations. We bound the fluctuations directly, so the argument does not need cancellation.
+- The displayed bound specializes the draft theorem to α = 0.4. It concerns uncapped projection sequences under boundedness, smoothness, risk separation and fixed scoring settings.
+- AI assisted with the work and checks. Expert review and novelty checking remain open. The full statement and proof are on the blog.

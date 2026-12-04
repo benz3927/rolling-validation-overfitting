@@ -115,15 +115,15 @@
   <nav class="pills"><a href="#contents">Contents ↓</a><a href="#references">References ↓</a><a href="https://github.com/benz3927/rolling-validation-overfitting">Code &amp; data ↗</a></nav>
 </header>
 <main>
-<p class="status">AI-assisted research draft · November 2026 · Expert review and novelty assessment pending</p>
+<p class="status">AI-assisted research draft · Updated December 3, 2026 · Expert review and novelty assessment pending</p>
 <section class="abstract">
 <p class="label">Abstract</p>
 <p>Can rolling validation distinguish a good regression model from one that uses slightly too many terms?
 Zhang and Lei’s general stability theorem leaves a natural projection-estimator case unresolved.
-We investigate it through simulations, exact variance calculations, and a direct proof.
-Selection improves over the tested sample sizes, and error terms partly cancel.
-Our draft proof establishes consistency for bounded projection estimators under the source expected-risk separation condition, without using cancellation.
-The result is specific to this setting; its novelty remains under review.</p>
+We first simulate this comparison, then calculate the variation in its validation scores.
+Selection improves with more data, and error terms partly cancel.
+The central finding is a separate draft proof: under explicit boundedness, smoothness, and expected-risk separation assumptions, wRV consistently rejects the overfitting projection estimator without relying on cancellation.
+The result concerns this projection setting; its novelty remains under review.</p>
 </section>
 
 <nav class="toc" id="contents" aria-label="Contents"><p class="label">Contents</p><ol>
@@ -148,15 +148,15 @@ Larger \(\xi\) gives later predictions more weight. Our main experiment uses \(\
 
 <h3>Overfitting can be mild and consistent</h3>
 <p>We study orthogonal series regression: approximate \(f_0\) by its first \(J(m)\) basis functions after \(m\) training observations.
-For smoothness \(s\), the usual squared-bias and variance orders are \(J^{-2s}\) and \(J/m\).
-Balancing them gives \(J_g(m)\asymp m^{1/(2s+1)}\).
-A sequence \(J_h(m)\asymp m^\alpha\), with \(1/(2s+1)&lt;\alpha&lt;1\), uses too many terms: its risk still vanishes, but more slowly.</p>
+Under the smoothness and boundedness assumptions below, squared bias is at most \(O(J^{-2s})\) and variance is at most \(O(J/m)\).
+Balancing these bounds gives \(J_g(m)\asymp m^{1/(2s+1)}\).
+A sequence \(J_h(m)\asymp m^\alpha\), with \(1/(2s+1)&lt;\alpha&lt;1\), uses more terms. Under the expected-risk separation condition stated below, its risk still vanishes, but at a slower rate than the reference sequence.</p>
 <p>Zhang and Lei’s theorem requires a strict stability inequality, \(b_h&gt;\tfrac12+\tfrac{a_h}{2}\).
 For this overfitting sequence, their rates give</p>
 \[
 b_h=1-\alpha/2=\tfrac12+\tfrac{1-\alpha}{2},\qquad a_h=1-\alpha.
 \]
-<p>The condition holds only at equality, so their theorem is inconclusive. The authors suggest that cancellation between error terms may explain why wRV nevertheless works in simulations.<sup class="cite"><a href="#ref-1">[1]</a></sup>
+<p>The available exponents meet the threshold at equality, so the strict condition fails and their theorem is inconclusive. The authors suggest that cancellation between error terms may explain why wRV nevertheless works in simulations.<sup class="cite"><a href="#ref-1">[1]</a></sup>
 Lei’s later stability treatment retains this obstruction.<sup class="cite"><a href="#ref-2">[2]</a></sup></p>
 <div class="callout"><span class="ctitle">Research question</span><p>Does the original wRV selector consistently reject this overfitting projection estimator? If it does, is cancellation necessary?</p></div>
 
@@ -179,7 +179,10 @@ Candidates share each trajectory, allowing paired comparisons. We also compute w
 <figure><img src="figures/true_curve_and_fits.png" alt="Three panels: the true curve, 1,000 noisy data points around it, and four fitted curves of different sizes" loading="lazy">
 <figcaption>The setup in one picture. Left: the true curve used in the main run. Middle: one sample of 1,000 points, which is the curve plus noise of \(\pm1\). The dark curve there is drawn for the reader; the method sees only the points. Right: fits from that sample. The underfit is too stiff. The 120-term fit, an extra illustration that is not one of the candidates, chases noise. The rate-optimal fit and the mild overfit are hard to tell apart. On this one sample the mild overfit is even slightly closer to the truth, which is why the comparison is hard at small \(n\).</figcaption></figure>
 
-<h3>Separate signal from fluctuation</h3>
+<h3>What makes a selection reliable?</h3>
+<p>Compare the larger model’s score with the reference model’s score. Their difference has two parts: an expected advantage for the reference, and random fluctuations around that expectation. Reliable selection requires the expected advantage to dominate those fluctuations.</p>
+<p>We track three sources of fluctuation: <strong>A</strong> comes from where each test point falls, <strong>B</strong> from variation in the fitted model’s integrated prediction risk, and <strong>C</strong> from the interaction between observation noise and prediction error. In the paired comparison, the score gap is the signal plus \(\Delta A+\Delta B-\Delta C\), where \(\Delta\) means alternative minus reference.</p>
+<details><summary>Exact score decomposition and risk formulas</summary>
 <p>For one candidate, let \(D_i(x)=\hat f_{i-1}(x)-f_0(x)\),
 \(r_i=\mathbb E_X[D_i(X)^2\mid\mathcal F_{i-1}]\), and \(\mu_i=\mathbb E[r_i]\).
 Here \(\mathcal F_{i-1}\) contains the past observations and \(X\) is a fresh point.
@@ -202,6 +205,7 @@ r_i=\sum_{j&lt;J}(\hat\theta_{j,i-1}-\theta_j)^2+\sum_{j\ge J}\theta_j^2,
 \mu_i=\frac{\sum_{j&lt;J}V_j}{i-1}+\sum_{j\ge J}\theta_j^2,
 \]
 <p>where \(V_j=\operatorname{Var}(Y\phi_j(X))\). This avoids a separate Monte Carlo calibration bank.</p>
+</details>
 <details><summary>Implementation checks</summary>
 <p>In the main run, the basis orthonormality error was about \(7\times10^{-15}\), and a from-scratch refit agreed with running-sum predictions to about \(3\times10^{-15}\).
 Recombining the score terms gave relative error below \(5\times10^{-15}\).
@@ -214,16 +218,16 @@ These checks test scaling, leakage, decomposition, and centering; they do not es
 <figure><img src="figures/selection_probability.png" alt="Pairwise probability of choosing opt against sample size, with confidence intervals" width="2560" height="1520">
 <figcaption>Pairwise selection frequencies over 400 trajectories, with 95% Wilson intervals, for \(\xi=1\). These are comparisons against one alternative at a time.</figcaption></figure>
 <p>Against <code>over40</code>, selection of <code>opt</code> rises from 0.60 at \(n=1{,}000\) (95% interval 0.55–0.65)
-to 0.953 at \(n=100{,}000\) (0.93–0.97). Selection against <code>over50</code> and <code>under20</code> is nearly perfect over this range.
+to 0.953 at \(n=100{,}000\) (0.93–0.97). These are frequencies of selecting the reference across repeated experiments, not percentages of accurate predictions. Selection against <code>over50</code> and <code>under20</code> is nearly perfect over this range.
 At \(n=100{,}000\), the <code>over40</code> comparison gives 0.980, 0.953, and 0.915 for \(\xi=0,1,2\): heavier weighting does not help in this design.</p>
-<p>The table shows why the three comparisons behave so differently. With 1,000 data points, the rate-optimal rule <code>opt</code> uses 10 terms:</p>
-<table>
+<p>The table puts the three comparisons in context. With 1,000 data points, the rate-optimal rule <code>opt</code> uses 10 terms:</p>
+<div class="table-wrap"><table>
   <tr><th>Model</th><th>Name here</th><th class="num">Terms at 1,000 points</th><th>Distance from the right size</th><th>How often validation picks <code>opt</code></th></tr>
   <tr><td>Too simple</td><td><code>under20</code></td><td class="num">4</td><td>Far below</td><td>Easy, 100%</td></tr>
   <tr><td><strong>Right size</strong></td><td><code>opt</code></td><td class="num">10</td><td>None</td><td>Reference</td></tr>
   <tr><td><strong>Slightly too complex</strong></td><td><code>over40</code></td><td class="num">16</td><td>Close</td><td><strong>Hard, 60%</strong></td></tr>
   <tr><td>Much too complex</td><td><code>over50</code></td><td class="num">32</td><td>Far above</td><td>Easy, 97%</td></tr>
-</table>
+</table></div>
 <p>“Right size” means the reference rule whose number of terms grows at the rate that balances squared bias and variance under the stated smoothness assumptions. It does not mean best at every sample size: a slightly larger model can still have lower prediction error at a small sample size.</p>
 <p>In this simulation, the candidates far below or above the reference size are rejected much more reliably at 1,000 points. The slightly larger candidate is harder to distinguish, and selection improves as more data arrive. This comparison is the overfitting case left unresolved by the existing general theorem; distance in the number of terms alone does not determine prediction quality in general.</p>
 
@@ -266,8 +270,8 @@ Thus “rate-optimal” does not mean best at every finite sample size. Current 
 </details>
 
 <h2 id="s4"><span class="secnum">4</span>A direct consistency proof</h2>
-<p>The general theorem controls the conditional-risk term B through estimator stability, and its sufficient condition fails at equality.
-Our proof instead uses the projection estimator’s squared-coefficient structure to bound B directly. The original stability exponent is unchanged.</p>
+<p>The experiments suggest that cancellation helps, but may not be essential. The proof answers that question directly: it bounds the fluctuations without assuming that they cancel.</p>
+<p>The main obstacle is B, the variation in fitted prediction risk. Successive fits share training data, so their errors are dependent. The general theorem controls this term through estimator stability and stops at the boundary above. Our argument uses the projection estimator’s squared-coefficient structure to bound B directly.</p>
 <div class="callout"><span class="ctitle">Theorem — Projection-estimator consistency (draft)</span>
 <p>Observe i.i.d. pairs \(Y=f_0(X)+\varepsilon\), with \(\mathbb E[\varepsilon\mid X]=0\).
 Assume \(|Y|\le M\) and a uniformly bounded orthonormal basis in \(L^2(P_X)\),
@@ -286,7 +290,10 @@ L_h:=\liminf_{m\to\infty}m^{1-\alpha}\mathbb E\|\hat f^h_m-f_0\|_{L^2(P_X)}^2&gt
 </div>
 <p>The earlier draft imposed a positive lower bound on conditional noise variance. This revision replaces it with the source’s own expected-risk lower rate. The smaller candidate’s risk is of a strictly lower order, so the source condition supplies the signal gap. Positive noise variance is one sufficient way to obtain that gap, but is not necessary. The statistic is unchanged, and the theorem concerns uncapped sequences, separately from the capped experiment.</p>
 
-<h3>Why the B term is smaller than the signal</h3>
+<h3>The proof idea</h3>
+<p>The expected score gap favors the smaller candidate once the sample is sufficiently large. We show that each source of fluctuation has a standard deviation growing more slowly than this gap. The difficult step bounds the dependence among squared coefficient errors using a fourth-moment calculation and Bessel’s inequality. A probability bound then shows that fluctuations become unlikely to reverse the ranking.</p>
+<p>This is a bound on the original wRV score. It neither improves the estimator’s stability exponent nor requires favorable covariance between the fluctuation terms.</p>
+<details><summary>The variance bounds that make the argument work</summary>
 <p>Let \(\delta_{j,m}=\hat\theta_{j,m}-\theta_j\) and \(I_m=\{J_g(m),\ldots,J_h(m)-1\}\).
 Orthonormality gives the conditional risk difference</p>
 \[
@@ -316,6 +323,7 @@ Fourth-moment bounds yield</p>
 <p>Chebyshev’s inequality now gives the theorem’s error bound.
 For \(\alpha&gt;1/2\), the second martingale bound can dominate, but its standard deviation is still smaller than the signal because \(\alpha&lt;1\).
 No covariance cancellation is required.</p>
+</details>
 <p><a href="theory/consistency_proof.pdf">Read the full proof (PDF)</a> · <a href="theory/consistency_proof.tex">LaTeX source</a></p>
 <p class="status">The argument has received AI review and numerical checks, not formal verification or documented expert review.
 A targeted literature search found no matching resolution; novelty is not established. This does not settle the boundary for arbitrary estimators.</p>
