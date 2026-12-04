@@ -69,21 +69,18 @@ Slide 4: The projection estimator — target 2:00
   inequality. For this overfitting rule, the available rates land exactly at equality. The theorem
   therefore cannot decide. Next, I’ll show the data used to investigate that gap.
 
-Slide 5: What the data and fits look like — target 1:45
-- This slide separates the true curve, the observations, and the fitted curves. In a simulation I
-  choose the truth, so I can calculate how far each fitted curve is from it. The validation method
-  itself does not get to see the truth.
-- [Point to the left panel.] This is the chosen true curve. [Point to the middle panel.] These are
-  1,000 observations, made by adding independent noise of plus or minus one. The dark curve is drawn
-  for us as readers. The method sees only the data points.
-- [Point to the right panel.] The four-term model is too stiff. The 120-term curve shows a much more
-  extreme overfit. The blue 10-term and red 16-term curves are close. On this particular sample, the
-  16-term fit is even slightly closer to the truth.
-- That is why the growth-rate distinction matters. The reference rule has a better long-run risk
-  rate under the assumptions, but it does not have to win on every individual sample.
+Slide 5: The experiment — target 1:45
+- This slide shows the experiment. In a simulation I choose the truth, so I can calculate how far
+  each fitted curve is from it. The validation method itself does not get to see the truth.
+- [Point to the left panel.] This is the true curve I chose. [Point to the right panel.] These are
+  1,000 observations, made by adding independent noise of plus or minus one. The method sees only
+  these points.
 - For selection, I compare the reference against three alternatives, one at a time. At 1,000 points
-  they have 4, 16 and 32 terms. The main experiment repeats the process on 400 independent data
-  sequences, each going up to 100,000 points.
+  the reference has 10 terms, and the alternatives have 4, 16 and 32. The main experiment repeats
+  the process on 400 independent data sequences, each going up to 100,000 points.
+- On one small sample, the slightly larger model can even be a little closer to the truth. The
+  reference rule has a better long-run rate under the assumptions, but it does not have to win on
+  every individual sample.
 - The simulation has a 400-term cap. The proof later studies uncapped rules. We should keep those
   two settings separate. Now let’s look at how often validation chooses the reference.
 
