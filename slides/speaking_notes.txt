@@ -31,9 +31,9 @@ Slide 2: The open question
   noise. The hard case is 10 terms against 16, where the two curves are almost the same.
 - Both models get better with more data, but the bigger one improves more slowly. That’s what I mean
   by mild overfitting.
-- So what is already known? [Point to Known.] This problem comes from a 2025 paper by Zhang and Lei,
-  called Online estimation with rolling validation. They introduced the method and proved that it
-  works in general.
+- So what is already known?
+- [Point to Known.] This problem comes from a 2025 paper by Zhang and Lei, called Online estimation
+  with rolling validation. They introduced the method and proved that it works in general.
 - [Point to Still open.] What’s still open is the slightly too complex model, which sits right at
   the edge of their theorem. They suggested validation still works there, possibly because some of
   the errors cancel out. What’s needed is a proof for that case.
@@ -62,9 +62,8 @@ Slide 4: Models: curves made of waves
 - J is how many waves we keep, and it grows with the data. With m training points, the right size
   grows like m to the one third, and the slightly too complex one grows faster, like m to the 0.4,
   which is the alpha on the slide. At 1,000 points, that’s 10 terms against 16.
-- Why m to the one third? Each extra term captures a bit more of the true shape, but adds noise,
-  because its coefficient is estimated from noisy data. Those two errors balance at m to the one
-  third. With more terms, the error still shrinks, but more slowly.
+- Why one third? Each extra term captures a bit more of the true shape but adds noise, and those two
+  errors balance there. With more terms, the error still shrinks, but more slowly.
 - [Point to the bottom formula.] This is where the paper’s proof stops. It needs one rate, b, to be
   strictly bigger than another. For the slightly too complex model, both sides come out to exactly
   0.8, so they’re equal, not bigger. That doesn’t mean the method fails, only that theory alone
@@ -83,8 +82,6 @@ Slide 5: The experiment
 - On this one sample, 16 actually fits a little better, so one picture can’t settle it. That’s why I
   repeat every comparison 400 times, with up to 100,000 points, to see whether validation can spot a
   4 percent difference through all that noise.
-- The setup follows what the problem suggests, with more data, and with the 400-term true curve
-  standing in for one with infinitely many terms.
 - Before the results, a word on how I used AI.
 
 Slide 6: How AI was used and checked
@@ -143,9 +140,8 @@ Slide 9: Validation rejects overfitting
   more slowly. The hard part is that every refit reuses the same data, so the errors are linked from
   step to step.
 - Two tools handle that. Bessel’s inequality shows the link between the coefficient errors stays
-  small, however many terms the model has. What’s left is a martingale, a running total where each
-  new step averages to zero given the past, like winnings from a fair coin, and that makes its
-  variance easy to bound.
+  small, however many terms the model has. What’s left averages to zero at each step, which is
+  called a martingale, and that makes its variance easy to bound.
 - Then Chebyshev’s inequality turns those bounds into a bound on the chance of a wrong pick, with no
   cancellation needed.
 - [Point to Assumptions.] The assumptions are listed on the slide, and the full statement and proof
