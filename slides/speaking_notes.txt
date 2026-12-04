@@ -8,13 +8,13 @@ VIDEO SCRIPT
 
 Slide 1: When can validation catch mild overfitting?
 - Hi, I’m Ben Zhao. For my Regression Analysis project, I worked on Open Problem 7.
-- This project is about validation. In regression and machine learning, you often have several
+- This project is about validation. In regression and machine learning, we often have several
   candidate models, for example with different numbers of predictors. After training them on the
-  training data, you validate: you check how well each one predicts data it wasn’t trained on, and
-  you pick the best one. Only then would you use it on a held-out test set.
+  training data, we validate: we check how well each one predicts data it wasn’t trained on, and we
+  pick the best one. Only then would we use it on a held-out test set.
 - My question is: can validation tell a good model from one that’s just a little too complex?
-- The short answer is yes, if you have enough data. I’ll show an experiment and the idea behind a
-  draft proof. The full proof is on the blog.
+- The short answer is yes, with enough data. I’ll show an experiment and the idea behind a draft
+  proof. The full proof is on the blog.
 
 Slide 2: The open question
 - [Point to the formula.] This is a regression. The waves are the predictors, and the question is
@@ -22,7 +22,7 @@ Slide 2: The open question
   things to estimate from noisy data.
 - [Left picture.] With 4 terms the model is too stiff. It misses the shape. [Middle.] With 32 terms
   it’s too flexible. It starts following the noise.
-- [Right.] This is the hard case: 10 terms against 16. You can barely tell them apart.
+- [Right.] This is the hard case: 10 terms against 16. We can barely tell them apart.
 - Both models get better with more data. The bigger one just gets better more slowly. That’s what I
   mean by mild overfitting.
 - Zhang and Lei studied this method. Their theorem covers the too simple case, but not the slightly
@@ -35,7 +35,7 @@ Slide 2: The open question
 Slide 3: Weighted rolling validation
 - Rolling validation is the same idea, done one point at a time. Ordinary cross-validation splits a
   fixed data set into chunks. Rolling validation is for data that arrive one point at a time. Fit on
-  the points you have, predict the next point, and square the error. Then add that point to the data
+  the points we have, predict the next point, and square the error. Then add that point to the data
   and repeat.
 - This is the online setting. Data come in one point at a time, and the points are random. I don’t
   choose them.
@@ -55,7 +55,7 @@ Slide 4: Models: curves made of waves
   give the broad shape. Fast waves give the fine wiggles.
 - [Point to the first formula.] Each wave has a coefficient. That’s how much of that wave is in the
   curve. I estimate it with a simple average over the data.
-- That simple average works because the waves are orthonormal. Think of perpendicular axes: you can
+- That simple average works because the waves are orthonormal. Think of perpendicular axes: we can
   read off each coordinate on its own. So each coefficient gets its own average.
 - J is how many waves we keep. Too few and the curve is too stiff. Too many and it’s too noisy.
 - Here m is the number of training points. The right size grows like m to the one third. The
@@ -68,12 +68,12 @@ Slide 4: Models: curves made of waves
   decide. That doesn’t mean the method fails. It just means this proof doesn’t cover it.
 
 Slide 5: The experiment
-- So I ran an experiment where I know the truth. With real data you never know the true curve, so
-  you can’t measure exact errors. In a simulation I can. [Point left.] I picked the true curve
-  myself. That means I can measure exactly how wrong each model is.
+- So I ran an experiment where I know the truth. With real data we never know the true curve, so we
+  can’t measure exact errors. In a simulation I can. [Point left.] I picked the true curve myself.
+  That means I can measure exactly how wrong each model is.
 - [Point to the middle.] The method doesn’t see that curve. It only sees these 1,000 points. Each
-  one is the curve plus one or minus one, by a fair coin flip. That’s why you see two bands, with
-  the true curve halfway between them.
+  one is the curve plus one or minus one, by a fair coin flip. That’s why we see two bands, with the
+  true curve halfway between them.
 - I used coin-flip noise because the theorem needs bounded data, meaning values that can’t get
   arbitrarily large.
 - [Point to the grid.] Each small panel is one model fitted to those same points. The dark line is
