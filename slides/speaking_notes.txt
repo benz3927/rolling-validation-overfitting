@@ -14,15 +14,18 @@ Slide 1: When can validation catch mild overfitting?
   meaning data it wasn't trained on.
 - My question is: can validation help us spot the difference between a good model and a model that’s
   just a little too complex?
-- The short answer is yes, with enough data. I’ll go in three steps: first the problem, then my
-  approach and how I used AI, and then the results. The full proof is on the blog.
+- I find that the short answer is yes, with enough data. I’ll go in three steps: first the problem,
+  then my approach and how I used AI, and then the results. The full proof is on the blog.
 
 Slide 2: The open question
-- First, a little about the problem, starting with the models. [Point to the formula.] Each model is
-  a regression with sine and cosine waves as the predictors, and each wave is one term. More terms
-  give a more flexible curve, but also more things to estimate from noisy data.
-- [Left picture.] With only 4 terms, the model is too simple to bend with the curve, so it misses
-  the shape. [Middle.] With 32 terms, it has so many that it bends to follow the noise.
+- First, a little about the problem, starting with the models we fit. [Point to the formula.] Each
+  model is a regression with sine and cosine waves as the predictors, and each wave is one term.
+  More terms give a more flexible curve, but also more things to estimate from noisy data.
+- [Point to the pictures.] In each picture, the colored line is a fitted model and the dark line is
+  the true curve. The true curve is also made of waves, but it has 400 of them, getting smaller and
+  smaller, so none of the models we fit matches it exactly. The question is how many waves are worth
+  fitting. [Left picture.] With only 4 terms, the model is too simple to bend with the curve, so it
+  misses the shape. [Middle.] With 32 terms, it has so many that it bends to follow the noise.
 - [Right.] The hard case is 10 terms against 16, where the two curves are almost the same.
 - Both models get better with more data, but the bigger one improves more slowly. That’s what I mean
   by mild overfitting.
@@ -71,7 +74,9 @@ Slide 4: Models: curves made of waves
 Slide 5: The experiment
 - That brings us to the second step, my approach: an experiment where I know the truth. With real
   data we never know the true curve, so we can’t measure exact errors, but in a simulation we can.
-  [Point left.] I picked this true curve myself.
+  [Point left.] This is the 400-term true curve from earlier, which I picked myself. Its first 10
+  terms already capture about 98 percent of its shape, which is why 10 is the right size to fit with
+  1,000 points.
 - [Point to the middle.] The method never sees that curve, only these 1,000 points. Each one is the
   curve plus or minus one, decided by a fair coin flip, which is why we see two bands with the true
   curve halfway between them.
