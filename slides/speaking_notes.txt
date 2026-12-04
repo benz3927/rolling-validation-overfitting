@@ -33,12 +33,14 @@ Slide 2: The open question
 - [Right.] The hard case is 10 terms against 16, where the two curves are almost the same.
 - Both models get better with more data, but the bigger one improves more slowly. That’s what I mean
   by mild overfitting.
-- So what does the theory say? Rolling validation comes from a 2025 paper by Zhang and Lei in the
-  Annals of Statistics. Their theorem covers the too simple model, but not the slightly too complex
-  one. They guessed validation might still work if some error terms cancel out, and that’s the open
-  problem.
-- So I asked two questions: does validation reject the slightly too complex model in the end, and
-  does it need that cancellation?
+- So what is already known? [Point to Known.] This problem comes from a 2025 paper by Zhang and Lei,
+  called Online estimation with rolling validation. They introduced the method and proved that it
+  works in general, including against a model that’s too simple. [Point to Still open.] What’s still
+  open is the slightly too complex model, which sits right at the edge of their theorem. They
+  suggested validation still works there, possibly because some error terms cancel out. What’s
+  needed is a proof for that case.
+- So I worked on two questions: does validation reject the slightly too complex model in the end,
+  and does it need that cancellation?
 - To answer them, let’s first see how rolling validation works.
 
 Slide 3: Weighted rolling validation
@@ -195,12 +197,15 @@ Slide 10: Where the project stands
 - Finally, back to the question: can validation catch mild overfitting? In the simulation, yes, more
   and more often as the data grow, and the draft proof says the same for this kind of model under
   its assumptions.
-- The main finding is that cancellation does happen, but the proof doesn’t need it.
+- One approach didn’t work out. I first looked for the cancellation the paper suggested, and it’s
+  real, but too small to carry a proof. That pushed me to the direct argument, and the main finding
+  is that the proof doesn’t need cancellation at all.
 - There are some limits. The simulation caps every model at 400 terms, while the theorem is for
   models with no cap. A simulation can’t prove what happens with unlimited data, and the theorem
   doesn’t promise the right pick on a small sample.
-- What’s left is for an expert to check the proof, and for a fuller search to see whether this
-  result is already known. So I’m not claiming to have solved the whole open problem.
+- What’s next is for an expert to check the proof, a fuller search to see whether this result is
+  already known, and trying other kinds of models. So I’m not claiming to have solved the whole open
+  problem.
 - My main lesson about AI is that telling it to keep going helps it explore, but that isn’t the same
   as checking. A clear explanation can still be wrong, and what caught the mistakes was pictures,
   feedback and separate calculations.
