@@ -8,16 +8,17 @@ VIDEO SCRIPT
 
 Slide 1: When can validation catch mild overfitting?
 - Hi, I’m Ben Zhao. For my Regression Analysis project, I worked on Open Problem 7.
-- This project is about validation, which is the step where you decide which of your trained models
-  to use. You check how well each one predicts data it wasn’t trained on, and you pick the one that
-  predicts best.
+- This project is about validation. In this course we used it for model selection: when you have
+  several regression models, for example with different numbers of predictors, you check how well
+  each one predicts data it wasn’t trained on, and you pick the one that predicts best.
 - My question is: can validation tell a good model from one that’s just a little too complex?
 - The short answer is yes, if you have enough data. I’ll show an experiment and the idea behind a
   draft proof. The full proof is on the blog.
 
 Slide 2: The open question
-- [Point to the formula.] A model here is a sum of waves. Each wave is one term. More terms give a
-  more flexible curve, but also more things to estimate from noisy data.
+- [Point to the formula.] This is a regression. The waves are the predictors, and the question is
+  how many to include. Each wave is one term. More terms give a more flexible curve, but also more
+  things to estimate from noisy data.
 - [Left picture.] With 4 terms the model is too stiff. It misses the shape. [Middle.] With 32 terms
   it’s too flexible. It starts following the noise.
 - [Right.] This is the hard case: 10 terms against 16. You can barely tell them apart.
