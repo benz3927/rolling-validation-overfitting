@@ -33,9 +33,10 @@ Slide 2: The open question
 - [Right.] The hard case is 10 terms against 16, where the two curves are almost the same.
 - Both models get better with more data, but the bigger one improves more slowly. That’s what I mean
   by mild overfitting.
-- So what does the theory say? Zhang and Lei’s theorem covers the too simple model, but not the
-  slightly too complex one. They guessed validation might still work if some error terms cancel out,
-  and that’s the open problem.
+- So what does the theory say? Rolling validation comes from a 2025 paper by Zhang and Lei in the
+  Annals of Statistics. Their theorem covers the too simple model, but not the slightly too complex
+  one. They guessed validation might still work if some error terms cancel out, and that’s the open
+  problem.
 - So I asked two questions: does validation reject the slightly too complex model in the end, and
   does it need that cancellation?
 - To answer them, let’s first see how rolling validation works.
