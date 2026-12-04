@@ -12,6 +12,7 @@ The blog post is `index.html`, served with GitHub Pages.
 - `plot_results.py` takes `results.json` and produces the figures in `figures/` plus `summary.json`.
 - `exact_signal_rate.py` gives local slopes of the expected score gap in the finite capped model. The uncapped prediction of 1.4 is not its asymptotic limit.
 - `robustness/run_all.sh` and `robustness/summarize.py` rerun the study with a 1,200-term cutoff, a log-adjusted truth, and smoothness s = 2. They write `robustness/summary.md` and `figures/robustness.png`. Settings are passed to `wrv_sim.py` through `WRV_*` environment variables; the defaults reproduce the main run.
+- `slides/README.md` maps each presentation figure to its source script and describes the current decks.
 - `check_paired_variance.py` compares the exact variance of the paired C-term difference with the saved simulation.
 - `results.json` and `summary.json` hold the raw and summarized output of the main run (400 trajectories, n up to 100,000).
 
@@ -38,11 +39,11 @@ python3 robustness/summarize.py
 
 ## Interpretation and remaining work
 
-These simulations support improved pairwise selection over the tested sample sizes, not a proof of asymptotic consistency. A separate draft proof for uncapped projection estimators on a bounded orthonormal basis is in `theory/consistency_proof.pdf`. It was written with AI assistance and has not yet been checked independently. Every candidate is capped at 400 and eventually the sequences coincide. The observed cancellation is modest over this range; its asymptotic order remains open.
+These simulations support improved pairwise selection over the tested sample sizes, not a proof of asymptotic consistency. A separate draft proof for uncapped projection estimators on a bounded orthonormal basis is in `theory/consistency_proof.pdf`. It was written with AI assistance and received separate AI reviews and numerical checks; independent expert review remains pending. Every candidate is capped at 400 and eventually the sequences coincide. The observed cancellation is modest over this range; its asymptotic order remains open.
 
 Status and remaining work:
 
-- Complete the personal AI-use reflections in the blog using your actual experience.
+- The personal AI-use reflection is included in the blog. Remaining priorities are independent expert review and a fuller novelty check.
 - Done (Nov 19): larger cutoff, log-adjusted truth, and s = 2. Over the tested range, cancellation was modest and roughly constant (variance ratio 0.53 to 0.81), and the noise grew more slowly than the signal in all settings. For s = 2, the expected cumulative wRV score (ξ = 1) favors the overfitting sequence until n ≈ 9,840. The current-risk ranking switches 16 times before about 32,800 points, because the optimal model size ceil(m^(1/5)) grows only at exact fifth powers.
 - Done: exact finite-model Var(ΔB) and Cov(ΔB, ΔC), checked against 10,000 trajectories. A separate direct asymptotic bound is now given in the draft proof; the exact finite-model covariance does not itself prove consistency.
 

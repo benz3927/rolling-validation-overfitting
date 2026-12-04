@@ -15,7 +15,7 @@ V0 = (w.F0_GRID[:, None]**2 * w.PHI_GRID**2).mean(0) - w.THETA**2          # noi
 print("    noise-free: E[Y^2]=%.3f, min V_j=%.4f, mean V_j over j<%d: %.3f" % ((w.F0_GRID**2).mean(), V0.min(), Jmax, V0[:Jmax].mean()))
 rng = np.random.default_rng(11); cps = [1000, 3000, 10000, 20000]; wins = {(xi, c): 0 for xi in (0, 1, 2) for c in cps}
 for r in range(reps):
-    X = rng.random(n); B = w.basis(X); Y = B @ w.THETA                      # no noise
+    X = rng.random(n); B = w.basis(X); Y = w.matmul(B, w.THETA)                      # no noise
     P = B[:, :Jmax]; th = np.cumsum(Y[:, None] * P, 0)[ms-1] / ms[:, None]   # coefficients from first m points
     pred = th * P[ms]; eg = ((pred*mask_g).sum(1) - Y[ms])**2; eh = ((pred*mask_h).sum(1) - Y[ms])**2
     for xi in (0, 1, 2):
@@ -36,7 +36,7 @@ for name, a, mmax in (("over40", 0.4, 3_000_000), ("over50", 0.5, 150_000)):
 Jh = w.sizes(ms, 0.5).astype(int); Jmax = Jh.max(); mask_g = np.arange(Jmax)[None, :] < Jg[:, None]; mask_h = np.arange(Jmax)[None, :] < Jh[:, None]
 rng = np.random.default_rng(12); wins = {(xi, c): 0 for xi in (0, 1, 2) for c in cps}; reps = 100
 for r in range(reps):
-    X = rng.random(n); B = w.basis(X); Y = B @ w.THETA
+    X = rng.random(n); B = w.basis(X); Y = w.matmul(B, w.THETA)
     P = B[:, :Jmax]; th = np.cumsum(Y[:, None] * P, 0)[ms-1] / ms[:, None]
     pred = th * P[ms]; eg = ((pred*mask_g).sum(1) - Y[ms])**2; eh = ((pred*mask_h).sum(1) - Y[ms])**2
     for xi in (0, 1, 2):

@@ -13,12 +13,12 @@ import wrv_sim as w
 M, SEED = 1000, 4
 x = np.linspace(0, 1, 2000)
 B = w.basis(x)
-f = B @ w.THETA
+f = w.matmul(B, w.THETA)
 rng = np.random.default_rng(SEED)
 X = rng.random(M)
-Y = w.basis(X) @ w.THETA + rng.choice([-1.0, 1.0], M)
+Y = w.matmul(w.basis(X), w.THETA) + rng.choice([-1.0, 1.0], M)
 theta_hat = (Y[:, None] * w.basis(X)).mean(0)
-fit = lambda J: B[:, :J] @ theta_hat[:J]
+fit = lambda J: w.matmul(B[:, :J], theta_hat[:J])
 
 J_under, J_opt, J_mild, J_over = (int(w.sizes(M, a)) for a in (0.2, 1 / 3, 0.4, 0.5))
 INK, RED, BLUE, AMBER, GRAY = "#14213D", "#CC0033", "#1F77B4", "#D98E04", "#6b6b6b"

@@ -12,15 +12,15 @@ import wrv_sim as w
 M, SEED = 1000, 4
 x = np.linspace(0, 1, 2000)
 B = w.basis(x)
-f = B @ w.THETA
+f = w.matmul(B, w.THETA)
 rng = np.random.default_rng(SEED)
 X = rng.random(M)
-Y = w.basis(X) @ w.THETA + rng.choice([-1.0, 1.0], M)
+Y = w.matmul(w.basis(X), w.THETA) + rng.choice([-1.0, 1.0], M)
 theta_hat = (Y[:, None] * w.basis(X)).mean(0)
 
 
 def fit(J):
-    return B[:, :J] @ theta_hat[:J]
+    return w.matmul(B[:, :J], theta_hat[:J])
 
 
 sizes = [("underfit (%d terms)", int(w.sizes(M, 0.2)), "#D98E04", "--"),
