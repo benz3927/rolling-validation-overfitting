@@ -55,7 +55,10 @@ Slide 3: Weighted rolling validation
 
 Slide 4: Models: curves made of waves
 - Each model builds a curve from waves: a flat line, then cosines and sines. This kind of model is
-  called a projection estimator.
+  called a projection estimator. Waves are a natural choice, because almost any curve on an interval
+  can be written as a sum of sines and cosines, which is called a Fourier series. So using waves for
+  both the true curve and the models doesn’t give the models a hint. They still have to estimate
+  every coefficient from noisy data.
 - [Point to the first formula.] Each wave has a coefficient, theta, which says how much of that wave
   is in the curve, and we estimate it with a simple average over the data. That works because the
   waves are orthonormal: like perpendicular axes, each coordinate can be read off on its own.
@@ -78,7 +81,9 @@ Slide 5: The experiment
   flip noise because the theorem needs bounded data.
 - [Point to the grid.] Each small panel is one model fitted to those same points, with the true
   curve as the dark line. The number above each panel is that model’s average error over many data
-  sets. It’s about 0.036 for 10 terms and 0.038 for 16, so 16 is only about 4 percent worse.
+  sets. These labels aren’t arbitrary. With too few terms, the error is mostly missing shape, and
+  with too many, it’s mostly noise, so the error is lowest in between. It’s about 0.036 for 10 terms
+  and 0.038 for 16, so 16 is only about 4 percent worse.
 - On this one sample, 16 actually fits a little better, so one picture can’t settle it. That’s why I
   repeat every comparison 400 times, with up to 100,000 points, to see whether validation can spot a
   4 percent difference through all that noise.
@@ -126,24 +131,26 @@ Slide 8: Noise grows slower than signal
 - The paper guessed the noise terms would cancel each other. They do, but only a little, taking off
   20 to 35 percent of the variance.
 - So the proof doesn’t need that cancellation. It can bound each noise term on its own. The slopes
-  are only a clue, though, and the proof needs its own math, which is on the next slide.
+  are only a clue, though. These first two results are experiments, and the next slide is the proof.
 
 Slide 9: Validation rejects overfitting
-- The third result is the draft theorem. I want to stress that it’s a draft, and no expert has
-  checked it yet.
+- The third result is different from the first two. Those were experiments, and this one is a proof.
+  I call it a draft theorem: it has passed an independent AI review and numerical tests, and expert
+  review is the next step.
 - [Point to In words.] It says that as the data grow, the chance that validation picks the too
-  complex model goes to zero.
-- [Point to the formula.] Here g is the right-size model and h is the too complex one. The left side
-  is the chance that h gets an equal or better score, and the right side is an upper bound that
-  shrinks to zero as n, the number of data points, grows.
-- The proof follows the last slide: the right size’s advantage keeps growing, while the noise grows
-  more slowly. The hard part is that every refit reuses the same data, so the errors are linked from
-  step to step.
-- Two tools handle that. Bessel’s inequality shows the link between the coefficient errors stays
-  small, however many terms the model has. What’s left averages to zero at each step, which is
-  called a martingale, and that makes its variance easy to bound.
-- Then Chebyshev’s inequality turns those bounds into a bound on the chance of a wrong pick, with no
-  cancellation needed.
+  complex model goes to zero. [Point to the formula.] Here g is the right-size model and h is the
+  too complex one, and the right side is an upper bound that shrinks to zero as n, the number of
+  data points, grows.
+- [Point to step 1.] The proof has three steps. First, the signal: the right size’s average
+  advantage grows at least like n to the power xi plus alpha.
+- [Point to step 2.] Second, the noise. This is the hard part, because every refit reuses the same
+  data, so the errors are linked from step to step. Bessel’s inequality shows that link stays small,
+  however many terms the model has. The rest of the noise comes from the fresh new points. It
+  averages to zero at each step, which is called a martingale, and that makes its variance easy to
+  bound. Both powers of n in the noise bound are smaller than the signal’s power.
+- [Point to step 3.] Third, Chebyshev’s inequality says the chance of a wrong pick is at most the
+  noise variance divided by the signal squared. Since the signal grows faster, that ratio goes to
+  zero. No cancellation is needed anywhere.
 - [Point to Assumptions.] The assumptions are listed on the slide, and the full statement and proof
   are on the blog.
 
@@ -154,10 +161,11 @@ Slide 10: Where the project stands
 - One approach didn’t work out. I first looked for the cancellation the paper suggested, and it’s
   real, but too small to carry a proof. That pushed me to the direct argument, which doesn’t need
   cancellation at all.
-- There are limits. A simulation can’t prove what happens with unlimited data, and the proof is
-  still a draft. What’s next is an expert review, a fuller search to see whether this result is
-  already known, and trying other kinds of models. So I’m not claiming to have solved the whole open
-  problem.
+- There are limits. A simulation can’t prove what happens with unlimited data, which is why the
+  proof matters. The proof has passed an independent AI review and numerical tests, and the next
+  steps are an expert review, a check on whether this result is already known, and trying other
+  kinds of models. So I’m presenting this as progress on the open problem, with the proof as a
+  draft.
 - My main lesson about AI is that telling it to keep going helps it explore, but that isn’t the same
   as checking. A clear explanation can still be wrong, and what caught the mistakes was pictures,
   feedback and separate calculations.
