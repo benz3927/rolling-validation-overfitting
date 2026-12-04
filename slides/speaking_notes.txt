@@ -1,7 +1,6 @@
-REGRESSION PRESENTATION: CONCISE READ-THROUGH NOTES
-For listeners new to this method. Read the sentences naturally. Brackets are actions.
-The video script is not a measured 20-minute recording. Time a rehearsal before submitting.
-References and technical conditions remain under Sources in PowerPoint.
+REGRESSION PRESENTATION: NOTES TO READ ALOUD
+Read naturally. Brackets are actions. Time a spoken rehearsal before recording.
+Detailed assumptions and references are under Sources in PowerPoint.
 
 VIDEO SCRIPT
 ============
@@ -33,7 +32,8 @@ Slide 2: The open question
   by mild overfitting.
 - So what is already known?
 - [Point to Known.] This problem comes from a 2025 paper by Zhang and Lei, called Online estimation
-  with rolling validation. They introduced the method and proved that it works in general.
+  with rolling validation. They introduced the method and proved that it works under certain
+  conditions. Our comparison falls just outside those conditions.
 - [Point to Still open.] What’s still open is the slightly too complex model, which sits right at
   the edge of their theorem. They suggested validation still works there, possibly because some of
   the errors cancel out. What’s needed is a proof for that case.
@@ -55,10 +55,10 @@ Slide 3: Weighted rolling validation
 
 Slide 4: Models: curves made of waves
 - Each model builds a curve from waves: a flat line, then cosines and sines. This kind of model is
-  called a projection estimator. Waves are a natural choice, because almost any curve on an interval
-  can be written as a sum of sines and cosines, which is called a Fourier series. So using waves for
-  both the true curve and the models doesn’t give the models a hint. They still have to estimate
-  every coefficient from noisy data.
+  called a projection estimator. Waves are a natural choice, because sums of sines and cosines can
+  approximate almost any curve on an interval. That’s the idea of a Fourier series. So the models
+  know the building blocks, but not their weights, which they have to estimate from noisy data. This
+  is the setting the open problem specifies, not a test of every kind of model.
 - [Point to the first formula.] Each wave has a coefficient, theta, which says how much of that wave
   is in the curve, and we estimate it with a simple average over the data. That works because the
   waves are orthonormal: like perpendicular axes, each coordinate can be read off on its own.
@@ -81,12 +81,13 @@ Slide 5: The experiment
   flip noise because the theorem needs bounded data.
 - [Point to the grid.] Each small panel is one model fitted to those same points, with the true
   curve as the dark line. The number above each panel is that model’s average error over many data
-  sets. These labels aren’t arbitrary. With too few terms, the error is mostly missing shape, and
-  with too many, it’s mostly noise, so the error is lowest in between. It’s about 0.036 for 10 terms
-  and 0.038 for 16, so 16 is only about 4 percent worse.
+  sets. With too few terms, the error is mostly missing shape, and with too many, it’s mostly noise,
+  so the error is lowest in between. Ten is the best of these four at 1,000 points, at about 0.036,
+  and 16 is at 0.038, only about 4 percent worse. By “right size” I mean the growth rule, not the
+  exact best size at every sample.
 - On this one sample, 16 actually fits a little better, so one picture can’t settle it. That’s why I
-  repeat every comparison 400 times, with up to 100,000 points, to see whether validation can spot a
-  4 percent difference through all that noise.
+  repeat every comparison 400 times, with up to 100,000 points, to see whether validation can tell
+  the two apart through all that noise.
 - Before the results, a word on how I used AI.
 
 Slide 6: How AI was used and checked
@@ -111,9 +112,10 @@ Slide 7: Validation picks the right size
   points, and up the side is how often validation picks the right size out of 400 runs. Each line
   compares the right size with one other model.
 - The too simple and much too complex models are easy: validation catches them almost every time.
-- [Point to the red line.] The red line is the hard case, 10 against 16. At 1,000 points validation
-  is right only 60 percent of the time, close to a coin flip, but by 100,000 points it’s right 95
-  percent of the time. The shaded band is a 95 percent confidence interval.
+- [Point to the red line.] The red line is the hard case: the models that have 10 and 16 terms at
+  1,000 points. Both keep growing after that. At 1,000 points validation is right only 60 percent of
+  the time, close to a coin flip, but by 100,000 points it’s right 95 percent of the time. The
+  shaded band is a 95 percent confidence interval.
 - To be clear, that’s how often it picks the right model, not how accurate its predictions are.
 - So selection improves with more data, but a graph that stops at 100,000 points can’t tell us what
   happens beyond it. For that, we need to understand why it works.
@@ -124,10 +126,10 @@ Slide 8: Noise grows slower than signal
   the noise. For validation to work, the signal has to beat the noise.
 - The noise has three sources, listed on the slide: where the next point lands, how much the fitted
   model’s error varies, and the data noise mixing with the prediction error.
-- [Point to the graph.] The red line is the signal, the dashed lines are the three noise terms, and
-  the black line is all three combined. On this log scale, a line’s slope is its growth rate. The
-  signal has a slope of 1.6, and the noise terms are between 1.0 and 1.27, so the signal grows
-  faster than every one of them.
+- [Point to the graph.] The red line is the signal. The dashed lines show how big each noise term
+  is, as a standard deviation, and the black line is all three combined. On this log scale, a line’s
+  slope is its growth rate. The signal has a slope of 1.6, and the noise terms are between 1.0 and
+  1.27, so the signal grows faster than every one of them.
 - The paper guessed the noise terms would cancel each other. They do, but only a little, taking off
   20 to 35 percent of the variance.
 - So the proof doesn’t need that cancellation. It can bound each noise term on its own. The slopes
@@ -135,19 +137,20 @@ Slide 8: Noise grows slower than signal
 
 Slide 9: Validation rejects overfitting
 - The third result is different from the first two. Those were experiments, and this one is a proof.
-  I call it a draft theorem: it has passed an independent AI review and numerical tests, and expert
-  review is the next step.
+  I call it a draft theorem. A second AI reviewed it and numerical tests checked its key
+  calculations, but that doesn’t verify the whole proof, so expert review is the next step.
 - [Point to In words.] It says that as the data grow, the chance that validation picks the too
   complex model goes to zero. [Point to the formula.] Here g is the right-size model and h is the
   too complex one, and the right side is an upper bound that shrinks to zero as n, the number of
   data points, grows.
-- [Point to step 1.] The proof has three steps. First, the signal: the right size’s average
-  advantage grows at least like n to the power xi plus alpha.
+- [Point to step 1.] The proof has three steps. First, the signal: for large samples, the right
+  size’s average advantage grows at least like n to the power xi plus alpha.
 - [Point to step 2.] Second, the noise. This is the hard part, because every refit reuses the same
-  data, so the errors are linked from step to step. Bessel’s inequality shows that link stays small,
-  however many terms the model has. The rest of the noise comes from the fresh new points. It
-  averages to zero at each step, which is called a martingale, and that makes its variance easy to
-  bound. Both powers of n in the noise bound are smaller than the signal’s power.
+  data, so the errors are linked from step to step. Bessel’s inequality shows the total effect of
+  that link stays under control, however many terms the model has. The rest of the noise comes from
+  the fresh new points. It averages to zero at each step, which is called a martingale, and that
+  lets us bound its variance. Both powers of n in the noise bound are smaller than the signal’s
+  power.
 - [Point to step 3.] Third, Chebyshev’s inequality says the chance of a wrong pick is at most the
   noise variance divided by the signal squared. Since the signal grows faster, that ratio goes to
   zero. No cancellation is needed anywhere.
@@ -158,14 +161,14 @@ Slide 10: Where the project stands
 - Finally, back to the question: can validation catch mild overfitting? In the simulation, yes, more
   and more often as the data grow, and the draft proof says the same for this kind of model under
   its assumptions.
-- One approach didn’t work out. I first looked for the cancellation the paper suggested, and it’s
-  real, but too small to carry a proof. That pushed me to the direct argument, which doesn’t need
-  cancellation at all.
+- One approach didn’t work out. I first looked into the cancellation the paper suggested. It shows
+  up in the simulations, but I couldn’t build a proof on it. The direct argument gets there without
+  needing cancellation.
 - There are limits. A simulation can’t prove what happens with unlimited data, which is why the
-  proof matters. The proof has passed an independent AI review and numerical tests, and the next
-  steps are an expert review, a check on whether this result is already known, and trying other
-  kinds of models. So I’m presenting this as progress on the open problem, with the proof as a
-  draft.
+  proof matters. A second AI reviewed the proof and numerical tests checked its key calculations,
+  and the next steps are an expert review, a check on whether this result is already known, and
+  trying other kinds of models. So I’m presenting this as progress on the open problem, with the
+  proof as a draft.
 - My main lesson about AI is that telling it to keep going helps it explore, but that isn’t the same
   as checking. A clear explanation can still be wrong, and what caught the mistakes was pictures,
   feedback and separate calculations.
