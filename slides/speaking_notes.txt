@@ -192,8 +192,9 @@ Slide 1: Catching mild overfitting — target 1:15
 - [Point to the score.] The method is rolling validation. Data arrive one point at a time, so the
   model predicts each new point before it’s trained on it, and the score adds up the squared errors,
   with later points counting more. We pick the model with the smaller score.
-- The existing theory proves this rejects the too simple model, but for the slightly too complex one
-  it gives no answer. That’s the open problem I worked on, using a simulation and a draft proof.
+- Zhang and Lei’s 2025 paper, “Online estimation with rolling validation”, proves this rejects the
+  too simple model. The slightly too complex model sits at the edge of their theorem, so it is still
+  open. That’s the problem I worked on, using a simulation and a draft proof.
 
 Slide 2: What I found — target 1:45
 - [Point to the red line.] Here’s the main result, from 400 simulated runs. When the other choice is
@@ -204,7 +205,8 @@ Slide 2: What I found — target 1:45
 - So why does it work? The right size’s average advantage in the score grows faster than the random
   wobble around it, so a wrong pick becomes less and less likely. [Point to the formula.] The draft
   proof turns that into a bound: the chance of a wrong choice goes to zero as the data grow.
-- The paper guessed this would need some error terms to cancel each other out. The proof bounds each
-  one directly, so it doesn’t need that.
-- To be clear, this is a draft. I wrote it with AI help and checked it with a second AI and
-  numerical tests, but no expert has reviewed it yet. The full details are on the blog. Thank you.
+- I first tried to build the proof on some error terms cancelling each other out, and that did not
+  work, so the proof bounds each term directly.
+- To be clear, this is a draft. I wrote it with AI help. A second AI reviewed it and numerical tests
+  checked the key calculations, but no expert has reviewed it yet. The full details are on the blog.
+  Thank you.
