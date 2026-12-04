@@ -64,21 +64,19 @@ Slide 4: Models: curves made of waves
   wave is in the curve. Its estimate, theta-hat, is the average of Y times the wave over the m data
   points, and the fitted curve adds up the first J waves with those coefficients. [Point to the
   second formula.] These are the waves themselves: a constant, then cosines and sines. The square
-  root of two just scales each wave to size one.
+  root of two scales each wave to size one.
 - That works because the waves are orthonormal. Like perpendicular axes, each coordinate can be read
   off on its own, so each coefficient gets its own average.
-- J is how many waves we keep. With too few, the curve can’t bend enough to follow the shape, and
-  with too many, it follows the noise.
+- J is how many waves we keep.
 - With m training points, the right size grows like m to the one third, and the slightly too complex
   one grows faster, like m to the 0.4. On the slide, that exponent is called alpha. At 1,000 points,
   that’s 10 terms against 16.
 - Why m to the one third? Each extra term captures a bit more of the true shape, but it adds noise,
-  because its coefficient is estimated from noisy data. The missing-shape error shrinks like one
-  over J squared, and the noise error grows like J over m. These two balance when J is about m to
-  the one third, so that size has the smallest error, which shrinks like m to the minus two thirds.
-  With m to the 0.4 terms, the noise part is bigger, and the error only shrinks like m to the minus
-  0.6. So both improve, but the right size improves faster. By right size I mean this best growth
-  rate, which isn’t always the best exact number at every sample size.
+  because its coefficient is estimated from noisy data. The error from missing shape shrinks like
+  one over J squared, and the error from noise grows like J over m. They balance when J is about m
+  to the one third, which gives the smallest total error. With m to the 0.4 terms, the noise part is
+  bigger, so the error still shrinks, but more slowly. By right size I mean this best growth rate,
+  which isn’t always the best exact number at every sample size.
 - [Point to the bottom formula.] Back to the open problem: this is where the paper’s proof stops.
   Their theorem uses two rates. The rate a says how fast a model’s error shrinks, and the rate b
   says how little the fit moves when one data point is swapped out. The theorem needs b to be
@@ -91,23 +89,22 @@ Slide 5: The experiment
 - That brings us to the second step, my approach: an experiment where I know the truth. With real
   data we never know the true curve, so we can’t measure exact errors, but in a simulation we can.
   [Point left.] This is the 400-term true curve from earlier, which I picked myself. Its first 10
-  terms already capture about 98 percent of its shape, which is why 10 is the right size to fit with
-  1,000 points.
+  terms already capture about 98 percent of its shape, and with 1,000 points, 10 terms gives the
+  best balance between missing shape and noise.
 - [Point to the middle.] The method never sees that curve, only these 1,000 points. Each one is the
   curve plus or minus one, decided by a fair coin flip, which is why we see two bands with the true
   curve halfway between them.
 - I used coin-flip noise because the theorem needs bounded data, meaning values that can’t get
   arbitrarily large.
-- About the settings: I followed the setup the problem suggests, with uniform X, plus-or-minus-one
-  noise, a smooth true curve, and a right size of m to the one third. A few choices were mine. The
-  400-term true curve is a finite stand-in for a curve with infinitely many terms, and the models
-  stay well under that cap. I also reran with 1,200 terms and got the same picture. The exponent 0.4
-  gives a model only slightly too complex, close to the right size, which is the hardest case for
-  validation, and I used far more data than the problem’s examples, up to 100,000 points, because
-  the gap between 10 and 16 terms is so small.
+- A word on the settings. The basic setup follows what the problem suggests, and a few choices were
+  mine. The 400-term true curve is a finite stand-in for a curve with infinitely many terms. The
+  models never reach 400 terms in this experiment, and a rerun with 1,200 terms gave the same
+  picture. The exponent 0.4 gives a model close to the right size, which makes the comparison hard.
+  And I used far more data than the problem’s examples, because the gap between 10 and 16 terms is
+  so small.
 - [Point to the grid.] Each small panel is one model fitted to those same points, with the true
-  curve as the dark line. The 4-term model is too simple to follow the shape and the 32-term model
-  wiggles with the noise, while 10 and 16 look almost the same.
+  curve as the dark line. As before, 4 terms is too simple, 32 wiggles with the noise, and 10 and 16
+  look almost the same.
 - The number above each panel is that model’s average error, meaning the average squared distance
   between the fitted curve and the true curve, taken over many data sets. It’s not the error of the
   one curve drawn here. It’s about 0.036 for 10 terms and 0.038 for 16, so 16 is only about 4
@@ -223,8 +220,8 @@ Slide 10: Where the project stands
 Slide 1: Catching mild overfitting — target 1:15
 - Hi, I’m Ben Zhao from Team 3. My project is about validation, which is how we choose between
   several fitted models: we check how well each one predicts data it wasn’t trained on, and we pick
-  the one that predicts best. My question is whether validation can tell a good model from one
-  that’s just a little too complex.
+  the one that predicts best. My question is whether validation can spot the difference between a
+  good model and one that’s just a little too complex.
 - [Point to the first formula.] The models are regressions where the predictors are sine and cosine
   waves, and J is how many waves we keep. [Point to the four sizes.] The number of terms grows with
   the amount of data, and at 1,000 points the four sizes have 4, 10, 16 and 32 terms. The 10-term

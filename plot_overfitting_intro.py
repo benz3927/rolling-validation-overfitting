@@ -25,7 +25,7 @@ INK, RED, BLUE, AMBER, GRAY = "#14213D", "#CC0033", "#1F77B4", "#D98E04", "#6b6b
 
 fig, ax = plt.subplots(1, 3, figsize=(15, 3.1), sharey=True)
 panels = [
-    ("Too simple: %d terms" % J_under, "too stiff, misses the shape", [(fit(J_under), AMBER, 2.4, "-")]),
+    ("Too simple: %d terms" % J_under, "too few terms to follow the shape", [(fit(J_under), AMBER, 2.4, "-")]),
     ("Much too complex: %d terms" % J_over, "wiggles that follow the noise", [(fit(J_over), GRAY, 1.8, "-")]),
     ("The hard case: %d terms vs %d terms" % (J_opt, J_mild), "the two fitted curves almost coincide",
      [(fit(J_opt), BLUE, 2.4, "-"), (fit(J_mild), RED, 2.0, "--")]),
