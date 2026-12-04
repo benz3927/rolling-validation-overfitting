@@ -98,6 +98,13 @@ Slide 5: The experiment
   curve halfway between them.
 - I used coin-flip noise because the theorem needs bounded data, meaning values that can’t get
   arbitrarily large.
+- About the settings: I followed the setup the problem suggests, with uniform X, plus-or-minus-one
+  noise, a smooth true curve, and a right size of m to the one third. A few choices were mine. The
+  400-term true curve is a finite stand-in for a curve with infinitely many terms, and the models
+  stay well under that cap. I also reran with 1,200 terms and got the same picture. The exponent 0.4
+  gives a model only slightly too complex, close to the right size, which is the hardest case for
+  validation, and I used far more data than the problem’s examples, up to 100,000 points, because
+  the gap between 10 and 16 terms is so small.
 - [Point to the grid.] Each small panel is one model fitted to those same points, with the true
   curve as the dark line. The 4-term model is too simple to follow the shape and the 32-term model
   wiggles with the noise, while 10 and 16 look almost the same.
