@@ -14,13 +14,13 @@ Slide 1: When can validation catch mild overfitting?
 - Validation is how we choose between them: we check how well each model predicts data it wasn’t
   trained on, and we pick the one that predicts best.
 - My question is: can validation tell a good model from one that’s just a little too complex?
-- The short answer is yes, with enough data. I’ll show an experiment and the idea behind a draft
-  proof. The full proof is on the blog.
+- The short answer is yes, with enough data. I’ll go in three steps: first the problem, then my
+  approach and how I used AI, and then the results. The full proof is on the blog.
 
 Slide 2: The open question
-- Let me start with the models. [Point to the formula.] Each one is a regression. The waves are the
-  predictors, and the question is how many to include. Each wave is one term. More terms give a more
-  flexible curve, but also more things to estimate from noisy data.
+- First, the problem. Let’s start with the models. [Point to the formula.] Each one is a regression.
+  The waves are the predictors, and the question is how many to include. Each wave is one term. More
+  terms give a more flexible curve, but also more things to estimate from noisy data.
 - [Left picture.] With 4 terms the model is too stiff. It misses the shape. [Middle.] With 32 terms
   it’s too flexible. It starts following the noise.
 - [Right.] This is the hard case: 10 terms against 16. We can barely tell them apart.
@@ -31,7 +31,7 @@ Slide 2: The open question
   terms cancel each other out. That’s the open problem.
 - So I ask two things. Does validation reject the slightly too complex model in the end? And does it
   need that cancellation?
-- First, here’s how rolling validation works.
+- Next, let’s see how rolling validation works.
 
 Slide 3: Weighted rolling validation
 - Rolling validation is the same idea, but for data that arrive one point at a time. Ordinary cross-
@@ -68,9 +68,10 @@ Slide 4: Models: curves made of waves
   proof doesn’t cover it. So theory alone can’t answer the question.
 
 Slide 5: The experiment
-- So I ran an experiment where I know the truth. With real data we never know the true curve, so we
-  can’t measure exact errors. In a simulation I can. [Point left.] I picked the true curve myself.
-  That means I can measure exactly how wrong each model is.
+- That brings us to the second step, my approach. I ran an experiment where I know the truth. With
+  real data we never know the true curve, so we can’t measure exact errors. In a simulation I can.
+  [Point left.] I picked the true curve myself. That means I can measure exactly how wrong each
+  model is.
 - [Point to the middle.] The method doesn’t see that curve. It only sees these 1,000 points. Each
   one is the curve plus one or minus one, by a fair coin flip. That’s why we see two bands, with the
   true curve halfway between them.
@@ -100,18 +101,18 @@ Slide 6: How AI was used and checked
 - My part was to keep coming back to the question, push for clearer explanations and pictures, and
   ask for another review when I wasn’t sure. To be honest, the math was done with AI. I didn’t work
   every step by hand.
-- And two AIs agreeing doesn’t make a proof correct. So here’s what held up.
+- And two AIs agreeing doesn’t make a proof correct. So next are the results that held up.
 
 Slide 7: Validation picks the right size
-- Here’s the first result. [Point to the axes.] Along the bottom is the number of data points. Up
-  the side is how often validation picks the right size, out of 400 runs. Each line is the right
-  size against one other model.
+- Now the third step, the results. Here’s the first one. [Point to the axes.] Along the bottom is
+  the number of data points. Up the side is how often validation picks the right size, out of 400
+  runs. Each line is the right size against one other model.
 - The too simple model and the much too complex one are easy. Validation catches them almost every
   time.
 - [Point to the red line.] This is the hard case, 10 against 16. At 1,000 points validation is right
   60 percent of the time. That’s not much better than a coin flip. At 100,000 points it’s right 95
   percent of the time.
-- To be clear, that’s how often it picks the right model. It’s not prediction accuracy.
+- Just to be clear, that’s how often it picks the right model. It’s not prediction accuracy.
 - [Point to the table.] The term counts are at 1,000 points. Both models keep growing after that.
 - The shaded band is a 95 percent confidence interval. It’s there because 400 runs is a finite
   number.
@@ -119,8 +120,8 @@ Slide 7: Validation picks the right size
   happens after that. For that, I need to look at why it works.
 
 Slide 8: Noise grows slower than signal
-- This is the second result: why it works. Take the gap between the two scores. It has two parts.
-  The signal is the average gap, which is the right size’s advantage. The noise is the random
+- Next, the second result: why it works. Let’s look at the gap between the two scores. It has two
+  parts. The signal is the average gap, which is the right size’s advantage. The noise is the random
   variation around that average.
 - For validation to work, the signal has to beat the noise.
 - I split the noise into three sources. A is where the next point happens to land. B is how much the
@@ -135,7 +136,7 @@ Slide 8: Noise grows slower than signal
   its own. But the slopes are only a clue. The proof needs its own math, and that’s the next slide.
 
 Slide 9: Validation rejects overfitting
-- This is the third result, the draft theorem. It’s a draft. No expert has checked it yet.
+- Then the third result, the draft theorem. It’s a draft. No expert has checked it yet.
 - [Point to In words.] It says: as the data grow, the chance that validation picks the too complex
   model goes to zero.
 - [Point to the formula.] Here n is the number of data points. The left side is the chance that the
@@ -156,11 +157,11 @@ Slide 9: Validation rejects overfitting
 - The full statement and proof are on the blog.
 
 Slide 10: Where the project stands
-- So, back to the question. Can validation catch mild overfitting? In the simulation, yes, more and
-  more often as the data grow. And the draft proof says the same for this kind of model, under its
-  assumptions.
+- Finally, back to the question. Can validation catch mild overfitting? In the simulation, yes, more
+  and more often as the data grow. And the draft proof says the same for this kind of model, under
+  its assumptions.
 - The main finding is that cancellation happens, but the proof doesn’t need it.
-- Here are the limits. The simulation caps every model at 400 terms, and the theorem is for models
+- There are some limits. The simulation caps every model at 400 terms, and the theorem is for models
   with no cap. A simulation can’t prove what happens with unlimited data. And the theorem doesn’t
   promise the right pick on a small sample.
 - What’s left: an expert needs to check the proof, and I need a fuller search to see whether this
