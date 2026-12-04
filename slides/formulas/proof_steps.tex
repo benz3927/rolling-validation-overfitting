@@ -1,5 +1,5 @@
 \documentclass[12pt]{article}\usepackage{amsmath,amssymb}\usepackage[T1]{fontenc}\usepackage{lmodern}\usepackage[paperwidth=44cm,paperheight=12cm,margin=1cm]{geometry}\pagestyle{empty}\begin{document}\[\renewcommand{\arraystretch}{1.9}\begin{array}{lll}
-\textbf{1. Signal} & \text{the right size's average score advantage} & S_n\;\ge\;c\,n^{\,\xi+\alpha}\\
-\textbf{2. Noise} & \text{linked refits (Bessel) and fresh points (martingale)} & \operatorname{sd}(\text{noise})\;\le\;C\bigl(n^{\,\xi+\alpha/2}+n^{\,\xi+(3\alpha-1)/2}\bigr)\\
-\textbf{3. Chebyshev} & \text{noise is rarely as big as the signal} & \Pr\{\text{wrong pick}\}\;\le\;\dfrac{\operatorname{Var}(\text{noise})}{S_n^{\,2}}\;\longrightarrow\;0
+\textbf{1. Signal} & \text{expected score advantage, for large }n & S_n\;\ge\;c\,n^{\,\xi+\alpha}\\
+\textbf{2. Noise} & \text{centered fluctuations }N_n\text{ (Bessel and martingale bounds)} & \operatorname{sd}(N_n)\;\le\;C\bigl(n^{\,\xi+\alpha/2}+n^{\,\xi+(3\alpha-1)/2}\bigr)\\
+\textbf{3. Chebyshev} & \text{noise is rarely as big as the signal} & \Pr\{\text{wrong pick}\}\;\le\;\dfrac{\operatorname{Var}(N_n)}{S_n^{\,2}}\;\longrightarrow\;0
 \end{array}\]\end{document}
