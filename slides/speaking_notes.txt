@@ -15,11 +15,12 @@ Slide 1: When can validation catch mild overfitting? — target 0:30
 
 Slide 2: The open question — target 1:45
 - The question is whether we can reliably choose between a good model and one that uses slightly too
-  many terms. By terms, I mean the building blocks used to draw a fitted curve.
+  many terms. By terms, I mean the building blocks used to draw a fitted curve. [Point to the
+  formula.] Each term is one wave: first a flat piece, then cosine and sine waves that wiggle faster
+  and faster. J is how many of them we keep.
 - [Point to the left panel.] This model is too simple. Its curve is too stiff to follow the true
-  shape. [Point to the middle panel.] This model is much too complex. It adds wiggles that follow
-  the noise. The 120-term model is only an illustration, not one of the candidates in the selection
-  experiment.
+  shape. [Point to the middle panel.] This model is much too complex. It has 32 terms, and it adds
+  wiggles that follow the noise.
 - [Point to the right panel.] This is the difficult comparison. The blue model uses 10 terms and the
   red model uses 16. The fitted curves nearly overlap. A single picture does not tell us which
   growing rule validation will reliably prefer.
