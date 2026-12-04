@@ -1,6 +1,6 @@
 REGRESSION PRESENTATION: SPEAKING CUES
 Timings are rehearsal targets, not measured speaking durations.
-Explain each figure before moving to the next slide.
+New order: question, method, models, experiment, findings, proof, checks, conclusion.
 
 20-MINUTE VIDEO
 ===============
@@ -8,29 +8,32 @@ Explain each figure before moving to the next slide.
 Slide 1: When can validation catch mild overfitting?
 - (0:30) Opening: Can validation tell a good model from one that is only slightly too complex?
 - The existing theorem stops at this comparison. This project combines simulation with a direct draft proof.
-- Road map: explain the method, show what happens in the experiment, then explain why the proof can avoid cancellation.
+- Road map: start with the open question, explain the method and models, then use the experiment to motivate the direct draft proof.
 
-Slide 2: Weighted rolling validation
+Slide 2: The open question
+- (2:00) Start with the question before introducing any formula: can validation tell a good model from one that is only slightly too complex?
+- The obvious cases are easier in this simulation. A very stiff curve misses structure, and a very flexible curve follows noise. The interesting case is two models whose predictions nearly coincide.
+- Both model sequences still improve with more data. Overfitting here means using more terms than the reference growth rule, rather than becoming an inconsistent estimator.
+- The published sufficient condition is inconclusive for this projection comparison. That leaves a meaningful question about the method, not evidence that it fails.
+- The paper suggests cancellation as a possible explanation. We ask whether selection becomes reliable and whether a proof actually needs that cancellation.
+- Outline the route: define rolling validation, introduce the competing models, show the experiment, then explain the direct draft proof.
+- Transition: First, how does rolling validation decide between two models?
+
+Slide 3: Weighted rolling validation
 - (2:00) Start with one point: fit on the past, predict the next point, score the squared error, then add that point to training.
 - Point to the i−1 subscript: the fit cannot use the point on which it is being tested.
 - RV adds these errors. Smaller is better. With ξ = 1, later errors count more. The fixed burn-in lets each model start with some training data.
 - We compare growing model sequences, each refitted as more data arrive. No permanent test set is needed.
 - Transition: What kinds of models are we comparing?
 
-Slide 3: The projection estimator
+Slide 4: The projection estimator
 - (1:30) A basis function is a building block for the fitted curve. The constant is flat. Sine and cosine pairs add waves, from slow to fast.
 - Point to k: increasing k adds finer wiggles. The square root of 2 makes the average squared size of each wave equal to one under uniform X.
 - Orthonormality means average products of different functions are zero. It does not mean the waves never overlap. The coefficient estimates can still be correlated.
 - J is the number of retained terms, including the constant. The sample-average formula estimates each coefficient separately. This is not an empirical least-squares fit.
 - For s = 1, balancing a squared-bias upper bound O(J^−2) with a variance upper bound O(J/m) gives the reference rule J about m^(1/3). The mild overfitter grows as m^0.4.
 - Reference means optimal growth rate under these assumptions. It need not have the smallest error at every finite sample.
-
-Slide 4: Where the theorem stops
-- (2:00) Point to the strict inequality. The published sufficient condition compares risk decay with stability under replacing one observation.
-- The mild overfitter still improves as data arrive, but more slowly than the reference sequence.
-- For this overfitter the available exponents put us exactly at equality. The theorem gives no conclusion here. That is a limitation of the theorem, not evidence that validation fails.
-- The paper suggests cancellation as a possible explanation for its successful simulations.
-- Our question has two parts: Does selection become consistent in this projection setting, and does the proof need cancellation?
+- Now connect these models to the theory gap: the published condition requires b_h > 1/2 + a_h/2. For the overfitter, a_h = 1−α and b_h = 1−α/2, exactly the threshold. Equality does not satisfy the strict condition. This is why the existing theorem gives no conclusion for our comparison. Transition: see how similar the fitted curves look.
 
 Slide 5: What the data and fits look like
 - (2:00) Read the panels from left to right. Left: the true curve chosen for a controlled experiment. Middle: observations with independent noise of plus or minus one.
