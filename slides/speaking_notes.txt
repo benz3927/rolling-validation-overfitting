@@ -224,3 +224,20 @@ Slide 2: What I found
 - To be clear, this is a draft. I wrote it with AI help. A second AI reviewed it and numerical tests
   checked the key calculations, but no expert has reviewed it yet. The full details are on the blog.
   Thank you.
+
+IF ASKED (slide 2, short answers)
+- Why sine and cosine waves? Sums of sines and cosines can approximate almost any smooth curve
+  (Fourier series), and that is the setting the open problem specifies.
+- What does "right size" mean? The model whose number of terms grows at the best rate, m to the one
+  third. That rate balances missing shape against added noise.
+- Why is 10 against 16 hard? Their errors are only about 4% apart at 1,000 points, so the random
+  noise in the score can hide the difference.
+- Is the proof correct? It is a draft. A second AI and numerical tests checked the key steps, but no
+  expert has reviewed it yet. That is the next step.
+- Why not just use the paper's theorem? Their condition needs one rate to be strictly bigger than
+  another. For this model both sides equal 0.8, so their theorem cannot decide this case.
+- Does it work for other models? Not shown yet. The proof covers this kind of model, waves fitted by
+  averaging, under its assumptions. Other models are a next step.
+- What is the noise, and why plus or minus 1? Each point is the curve plus or minus 1 by a fair coin
+  flip. The proof assumes bounded data, and this is the simplest bounded noise.
+- Anything else: Good question. I have not looked at that yet, but it would be a natural next step.
