@@ -191,15 +191,17 @@ Slide 10: How AI was used and checked
 3-MINUTE CLASS TALK
 ===================
 
-Slide 1: Catching mild overfitting — target 1:15
+Slide 1: Catching mild overfitting
+- Target 1:15
 - Hi, I’m Ben Zhao from Team 3. My project is about validation, which is how we choose between
   several fitted models: we check how well each one predicts data it wasn’t trained on, and we pick
   the one that predicts best. My question is whether validation can spot the difference between a
   good model and one that’s just a little too complex.
 - [Point to the first formula.] The models are regressions where the predictors are sine and cosine
-  waves, and J is how many waves we keep. [Point to the four sizes.] The number of terms grows with
-  the amount of data, and at 1,000 points the four sizes have 4, 10, 16 and 32 terms. The 10-term
-  model is the right size, and 16 is slightly too complex.
+  waves: a constant, then cos 2πx, sin 2πx, cos 4πx, and so on. J is how many waves we keep. [Point
+  to the four sizes.] The number of terms grows with the amount of data, and at 1,000 points the
+  four sizes have 4, 10, 16 and 32 terms. The 10-term model is the right size, meaning it grows at
+  the best rate, and 16 is slightly too complex.
 - [Point to the score.] The method is rolling validation. Data arrive one point at a time, so the
   model predicts each new point before it’s trained on it, and the score adds up the squared errors,
   with later points counting more. We pick the model with the smaller score.
@@ -207,7 +209,8 @@ Slide 1: Catching mild overfitting — target 1:15
   too simple model. The slightly too complex model sits at the edge of their theorem, so it is still
   open. That’s the problem I worked on, using a simulation and a draft proof.
 
-Slide 2: What I found — target 1:45
+Slide 2: What I found
+- Target 1:45
 - [Point to the red line.] Here’s the main result, from 400 simulated runs. When the other choice is
   the slightly too complex model, validation picks the right size 60 percent of the time at 1,000
   points, which is close to a coin flip, but 95 percent of the time at 100,000 points.
