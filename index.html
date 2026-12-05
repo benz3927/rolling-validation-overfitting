@@ -131,8 +131,8 @@ The result concerns this projection setting; its novelty remains under review.</
 <li><a href="#s2"><span class="n">2</span>Study design</a></li>
 <li><a href="#s3"><span class="n">3</span>What the experiments show</a></li>
 <li><a href="#s4"><span class="n">4</span>A direct consistency proof</a></li>
-<li><a href="#s5"><span class="n">5</span>AI use and verification</a></li>
-<li><a href="#s6"><span class="n">6</span>Limits and next steps</a></li>
+<li><a href="#s5"><span class="n">5</span>Limits and next steps</a></li>
+<li><a href="#s6"><span class="n">6</span>AI use and verification</a></li>
 <li><a href="#reproduce"><span class="n">7</span>Reproduce the results</a></li>
 <li><a href="#references">References</a></li>
 </ol></nav>
@@ -444,7 +444,18 @@ finite-model result checked by simulation. It does not by itself say what happen
 
 </details>
 
-<h2 id="s5"><span class="secnum">5</span>AI use and verification</h2>
+<h2 id="s5"><span class="secnum">5</span>Limits and next steps</h2>
+<p>The experiments cover four truth/cutoff settings and one noise scale. They demonstrate finite-sample behavior, not a worst-case asymptotic result.
+The main finite truth is a calibration device; its uncapped power-law extension would need a logarithmic adjustment to belong to the stated Sobolev ball.</p>
+<p>The 400-term cap begins affecting <code>over50</code> around 160,000 training points and <code>over40</code> around 3.2 million.
+Eventually the capped candidates coincide. Extending those curves cannot verify the uncapped theorem.</p>
+<p>The most useful next steps are expert review of the proof and a fuller novelty search.
+Extensions to other estimators or weaker tail assumptions remain separate questions.</p>
+<div class="callout"><span class="ctitle">What this project establishes</span><p>Finite-sample experiments identify modest cancellation and show improving selection.
+A separate direct argument gives a draft consistency proof for the specified projection estimators under explicit assumptions.
+In that setting, the proof does not need cancellation.</p></div>
+
+<h2 id="s6"><span class="secnum">6</span>AI use and verification</h2>
 <p>Claude assisted with reading, simulation code, figures, derivations, and the initial proof draft.
 Codex independently reviewed the implementation and mathematical arguments, checked formulas by direct summation and exact finite-model enumeration, and revised the exposition.
 The work followed a generate–evaluate–revise–verify loop. Several proposed explanations did not survive checking:</p>
@@ -458,17 +469,6 @@ These checks were performed with AI assistance; independent expert review remain
 <h3>What I learned</h3>
 <p>The AI often stopped early. After the simulation it told me the result was only evidence, not a proof, and it waited for me to decide what to do next. I kept asking whether that was the best it could do and told it to keep trying, because I wanted to solve the open problem and believed it could be solved. I also kept going back to the course instructions and to the core question of the problem, so the work stayed on what was actually asked. When I was confused, I asked for a plainer explanation. Some of those explanations turned out to be wrong, and a second AI, Codex, caught them when I asked it to review the work. To judge the output, I looked at the figures, asked for pictures, and asked for explanations until they made sense to me. My main lesson is that the AI did not decide how far to go or what to trust. I did that, with common sense, repeated questions, and independent checks.</p>
 <p>I also see limits. An AI can produce a convincing proof that is wrong, whether or not the problem has a solution, and I might not be able to tell. Pushing it to keep going helps explore ideas, but it does not decide which claims are true. Two AIs agreeing, or an explanation that makes sense to me, supports the checking but does not certify the result. I may also have been lucky that this problem had a short solution. That is why I still call this proof a draft.</p>
-
-<h2 id="s6"><span class="secnum">6</span>Limits and next steps</h2>
-<p>The experiments cover four truth/cutoff settings and one noise scale. They demonstrate finite-sample behavior, not a worst-case asymptotic result.
-The main finite truth is a calibration device; its uncapped power-law extension would need a logarithmic adjustment to belong to the stated Sobolev ball.</p>
-<p>The 400-term cap begins affecting <code>over50</code> around 160,000 training points and <code>over40</code> around 3.2 million.
-Eventually the capped candidates coincide. Extending those curves cannot verify the uncapped theorem.</p>
-<p>The most useful next steps are expert review of the proof and a fuller novelty search.
-Extensions to other estimators or weaker tail assumptions remain separate questions.</p>
-<div class="callout"><span class="ctitle">What this project establishes</span><p>Finite-sample experiments identify modest cancellation and show improving selection.
-A separate direct argument gives a draft consistency proof for the specified projection estimators under explicit assumptions.
-In that setting, the proof does not need cancellation.</p></div>
 
 <h2 id="reproduce"><span class="secnum">7</span>Reproduce the results</h2>
 <p>From the <a href="https://github.com/benz3927/rolling-validation-overfitting">repository</a>, install NumPy and Matplotlib.
