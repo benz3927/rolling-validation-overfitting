@@ -198,7 +198,7 @@ Slide 1: Catching mild overfitting
   the one that predicts best. My question is whether validation can spot the difference between a
   good model and one that’s just a little too complex.
 - [Point to the first formula.] The models are regressions where the predictors are sine and cosine
-  waves: a constant, then cos 2πx, sin 2πx, cos 4πx, and so on. J is how many waves we keep. [Point
+  waves: a constant, then cos 2πx, sin 2πx, cos 4πx, and so on. J is how many terms we keep, including the constant. [Point
   to the four sizes.] The number of terms grows with the amount of data, and at 1,000 points the
   four sizes have 4, 10, 16 and 32 terms. The 10-term model is the right size, meaning it grows at
   the best rate, and 16 is slightly too complex.
