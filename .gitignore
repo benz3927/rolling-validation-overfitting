@@ -6,3 +6,8 @@ robustness/*.log
 B_variance_check.json
 BC_covariance_check.json
 ~$*
+
+# Recordings and exported videos (too large for GitHub)
+*.mp4
+*.mov
+*_RECORDED.pptx
