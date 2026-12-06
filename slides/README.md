@@ -1,7 +1,7 @@
 # Slides
 
 - `Team3_Zhao_video_slides.pptx` / `.pdf`: 20-minute video deck (10 slides; the AI slide is last).
-- `Team3_Zhao_3min_talk.pptx` / `.pdf`: two-slide class talk.
+- `Team03_Slides.pptx` / `.pdf`: two-slide, three-minute class talk (the PDF is the file submitted for Dec 8).
 - `speaking_notes.txt`: rehearsal notes.
 
 ## Where each picture comes from
@@ -10,7 +10,7 @@ Run every command from the repository root.
 
 | Picture on the slides | File | Made by |
 |---|---|---|
-| Underfit, overfit and the hard case (video slide 2) | `figures/overfitting_intro.png` | `python3 plot_overfitting_intro.py` |
+| Underfit, overfit and the hard case (video slide 2, talk slide 1) | `figures/overfitting_intro.png` | `python3 plot_overfitting_intro.py` |
 | How rolling validation uses the data (video slide 3) | `figures/rolling_scheme.png` | `python3 plot_rolling_scheme.py` |
 | True curve, data, and four fitted models (video slide 5) | `figures/experiment_setup.png` | `python3 plot_experiment_setup.py` |
 | Selection graph with plain labels (video slide 6, talk slide 2) | `slides/talk_plot.png` | `python3 slides/plot_talk_figure.py` (reads `summary.json`) |
