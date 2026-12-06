@@ -207,7 +207,7 @@ Slide 1: Catching mild overfitting
 - You can see this in the pictures. With 4 terms, the fit is too simple. With 32 terms, the fit
   chases the noise. The hard case is 10 terms against 16: the two fits almost overlap, so validation
   has a hard time telling them apart.
-- So what was already known? Zhang and Lei’s 2025 paper proved that rolling validation rejects the
+- So what’s already known about this problem? Zhang and Lei’s 2025 paper proved that rolling validation rejects the
   too simple model. But the slightly too complex model sits right at the edge of their theorem, so
   that case was still open.
 
