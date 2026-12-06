@@ -192,41 +192,35 @@ Slide 10: How AI was used and checked
 ===================
 
 Slide 1: Catching mild overfitting
-- Target 1:20
-- Hi, I’m Ben Zhao from Team 3. My project is about validation, which is how we choose between
-  several fitted models: we check how well each one predicts data it wasn’t trained on, and we pick
-  the one that predicts best. My question is whether validation can spot the difference between a
-  good model and one that’s just a little too complex.
-- [Point to rolling validation.] The method is rolling validation. Data arrive one point at a time,
-  so the model predicts each new point before it’s trained on it, and the score adds up the squared
-  errors, with later points counting more. We pick the model with the smaller score.
-- [Point to the model.] The models are regressions where the predictors are sine and cosine waves: a
-  constant, then cos 2πx, sin 2πx, cos 4πx, and so on. J is how many terms we keep, including the
-  constant, and it grows with the data. At 1,000 points the four sizes have 4, 10, 16 and 32 terms.
-  The 10-term model is the right size, meaning it grows at the best rate, and 16 is slightly too
-  complex.
-- [Point to the pictures.] With 4 terms the model is too simple to follow the shape. With 32 it
-  chases the noise. The hard case is 10 terms against 16: the two fits almost coincide, so it is
-  hard for validation to tell which one is better.
-- Zhang and Lei’s 2025 paper, “Online estimation with rolling validation”, proves this rejects the
-  too simple model. The slightly too complex model sits at the edge of their theorem, so it is still
-  open. That’s the problem I worked on, using a simulation and a draft proof.
+- Target 1:15
+- Hi, I’m Ben Zhao from Team 3. My project is about validation: we fit several models and pick the
+  one that best predicts data it wasn’t trained on. My question is whether validation can tell a
+  good model apart from one that’s just a little too complex.
+- [Rolling validation] The method is rolling validation. Data arrive one point at a time. Each model
+  predicts the next point before training on it, the squared errors add up, and the lower score
+  wins.
+- [The model] Each model adds up sine and cosine waves and learns a weight for each one. J, the
+  number of terms, grows with the amount of data. At 1,000 points, the four models use 4, 10, 16 and
+  32 terms. Ten is the right size, and 16 is slightly too complex.
+- [Pictures] With 4 terms, the fit is too simple. With 32, the fit chases the noise. The hard case
+  is 10 against 16: the two fits almost overlap, so validation has a hard time telling them apart.
+- Zhang and Lei’s 2025 paper proves that rolling validation rejects the too simple model. The
+  slightly too complex model sits at the edge of their theorem, so that case was still open.
 
 Slide 2: What I found
-- Target 1:40
-- [Point to the red line.] Here’s the main result, from 400 simulated runs. When the other choice is
-  the slightly too complex model, validation picks the right size 60 percent of the time at 1,000
-  points, which is close to a coin flip, but 95 percent of the time at 100,000 points.
-- [Point to the table.] The too simple and much too complex models are easy to reject. The 16-term
-  model is the hard one, because its predictions are so close to the right size.
-- So why does it work? The right size’s average advantage in the score grows faster than the random
-  wobble around it, so a wrong pick becomes less and less likely. [Point to the formula.] The draft
-  proof turns that into a bound: the chance of a wrong choice goes to zero as the data grow.
-- I first tried to build the proof on some error terms cancelling each other out, and that did not
-  work, so the proof bounds each term directly.
-- To be clear, this is a draft. I wrote it with AI help. A second AI reviewed it and numerical tests
-  checked the key calculations, but no expert has reviewed it yet. The full details are on the blog.
-  Thank you.
+- Target 1:30
+- [Red line] Here’s the main result, from 400 simulated runs. Against the slightly too complex
+  model, validation picks the right size 60 percent of the time at 1,000 points, close to a coin
+  flip, and 95 percent of the time at 100,000 points.
+- [Table] The too simple and much too complex models are easy to reject. The 16-term model is the
+  hard one, because its predictions are so close to the right size.
+- Why does validation work? The right size’s average advantage grows faster than the random wobble
+  in the score. [Formula] My draft proof turns that into a bound: the chance of a wrong choice goes
+  to zero as the data grow. The paper suggested some errors might cancel, but the proof doesn’t need
+  that.
+- To be clear, the proof is a draft. I wrote it with AI help. A second AI and numerical tests
+  checked the key steps, but no expert has reviewed the proof yet. The details are on my blog. Thank
+  you.
 
 IF ASKED (slide 2, short answers)
 - Why sine and cosine waves? Sums of sines and cosines can approximate almost any smooth curve

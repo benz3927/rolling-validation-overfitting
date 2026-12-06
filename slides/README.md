@@ -1,7 +1,7 @@
 # Slides
 
 - `Team3_Zhao_video_slides.pptx` / `.pdf`: 20-minute video deck (10 slides; the AI slide is last).
-- `Team03_Slides.pptx` / `.pdf`: two-slide, three-minute class talk (the PDF is the file submitted for Dec 8).
+- `Team03_BenjaminZhao_Slides.pptx` / `.pdf`: two-slide, three-minute class talk (submitted for Dec 8).
 - `speaking_notes.txt`: rehearsal notes.
 
 ## Where each picture comes from
