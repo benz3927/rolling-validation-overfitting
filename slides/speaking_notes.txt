@@ -193,8 +193,7 @@ Slide 10: How AI was used and checked
 
 Slide 1: Catching mild overfitting
 - Target 1:15
-- Hi, I’m Ben Zhao from Team 3. My project is about validation: we fit several models and pick the
-  one that best predicts data it wasn’t trained on. My question is whether validation can tell a
+- Hi, I’m Ben Zhao from Team 3. I worked on Open Problem 7, which is about validation: we fit several models and pick the one that best predicts data it wasn’t trained on. My question is whether validation can tell a
   good model apart from one that’s just a little too complex.
 - [Rolling validation] The method is rolling validation. Data arrive one point at a time. Each model
   predicts the next point before training on it, the squared errors add up, and the lower score
