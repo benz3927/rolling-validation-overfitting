@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.75in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,enumitem,xcolor}
+\setlist[itemize]{label=-,leftmargin=14pt,itemsep=1pt,topsep=2pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\pagestyle{empty}
+\newcommand{\hd}[1]{\par\medskip{\large\bfseries\color{red!60!black}#1}\par\smallskip}
+\begin{document}
+{\Large\bfseries How the draft proof works}\hfill{\small Ben's own notes, not for the slides}
+
+\smallskip
+Open Problem 07. Two models: $g$ = right size (about $m^{1/3}$ terms), $h$ = slightly too complex (about $m^{0.4}$ terms). Weight $\xi=1$. Scoring starts after 100 points.
+
+\hd{1. The claim}
+\[
+\Pr\{\text{validation picks } h\}\;\le\;C\,n^{-0.4}\;\longrightarrow\;0 .
+\]
+$C$ is a constant that does not depend on $n$. General form: $C\,(n^{-\alpha}+n^{-(1-\alpha)})$ with $\alpha=0.4$.
+
+\hd{2. Split one squared error}
+For one model, let $D_i(x)=\hat f_{i-1}(x)-f_0(x)$ (fitted curve minus true curve). Since $Y_i=f_0(X_i)+\varepsilon_i$,
+\[
+\bigl(\hat f_{i-1}(X_i)-Y_i\bigr)^2=\varepsilon_i^2-2\varepsilon_iD_i(X_i)+D_i(X_i)^2 .
+\]
+Two averages of $D_i^2$:
+\begin{itemize}
+\item $r_i=E\bigl[D_i(X)^2\mid\text{data so far}\bigr]$: this fitted model's average error over a fresh $X$.
+\item $\mu_i=E[r_i]$: the same, averaged over all possible training samples. A fixed number for each step $i$.
+\end{itemize}
+
+\hd{3. One model's score}
+\[
+\mathrm{RV}_n=\sum_i i\,\varepsilon_i^2+\sum_i i\,\mu_i+A+B-C
+\]
+\begin{itemize}
+\item $A=\sum_i i\,\bigl(D_i(X_i)^2-r_i\bigr)$: where the test point happened to land.
+\item $B=\sum_i i\,(r_i-\mu_i)$: which training sample we happened to get.
+\item $C=2\sum_i i\,\varepsilon_iD_i(X_i)$: noise times prediction error.
+\end{itemize}
+$A$, $B$, $C$ each have mean zero. They are the random parts.
+
+\hd{4. The gap between the two models}
+Write $\Delta$ for ``$h$ minus $g$''. The $\varepsilon_i^2$ term is the same for both, so it cancels:
+\[
+\mathrm{RV}_n(h)-\mathrm{RV}_n(g)=\underbrace{S_n}_{\text{signal (advantage)}}+\underbrace{\Delta A+\Delta B-\Delta C}_{\text{noise (random wobble)}},
+\qquad S_n=\sum_i i\,(\mu_i^h-\mu_i^g).
+\]
+The right-size model wins when this gap is positive.
+
+\hd{5. How fast each part grows}
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Quantity & Meaning & As $n$ grows\\
+\midrule
+$\mu_i^g$ & average error of $g$ at step $i$ & $\to0$, like $i^{-2/3}$\\
+$\mu_i^h$ & average error of $h$ at step $i$ & $\to0$, like $i^{-0.6}$ (slower)\\
+$\mu_i^h-\mu_i^g$ & advantage at one step & $\to0$, like $i^{-0.6}$\\
+$S_n$ & total weighted advantage & grows like $n^{1.4}$\\
+noise & $\Delta A+\Delta B-\Delta C$ & grows like $n^{1.2}$ at most\\
+$\Pr\{\text{wrong}\}$ & chance the noise beats $S_n$ & $\to0$, like $n^{-0.4}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}
+\item Why $n^{1.4}$: step $i$ adds about $i\cdot i^{-0.6}=i^{0.4}$, and $\sum_{i\le n}i^{0.4}\approx n^{1.4}$.
+\item At 1{,}000 points: $\mu^g\approx0.036$, $\mu^h\approx0.038$. The one-step advantage is tiny (0.002), so only the sum shows it.
+\item Each step's advantage shrinks, but the total keeps piling up, faster than the noise.
+\end{itemize}
+
+\hd{6. The hard part: $B$}
+Each fit shares almost all its data with the next fit, so the errors move together. Zhang and Lei's theorem stops here: their condition needs one side strictly bigger, and both sides equal 0.8.
+
+The draft proof uses the model's structure. Each coefficient is a plain average, so the extra error of $h$ is a sum of squared averages, one per extra wave:
+\begin{itemize}
+\item a fourth-moment expansion writes its variance using covariances between the extra coefficients;
+\item Bessel's inequality shows those covariances add up to about the number of extra waves, not that number squared.
+\end{itemize}
+Result: wobble about $m^{-0.8}$ per step, so $\operatorname{sd}(\Delta B_n)\le C\,n^{1.2}$ even if every step lines up.
+
+$A$ and $C$ are easier: each term has mean zero given the past (a martingale), so variances add. Also about $n^{1.2}$.
+
+\hd{7. Finish with Chebyshev}
+A wrong choice needs noise $\le -S_n$. So
+\[
+\Pr\{\text{wrong}\}\le\frac{\operatorname{Var}(\text{noise})}{S_n^2}\approx\frac{(n^{1.2})^2}{(n^{1.4})^2}=n^{-0.4}.
+\]
+No cancellation between $A$, $B$, $C$ is needed: each one alone is smaller than the signal.
+
+\hd{If asked (20 seconds)}
+``I split the score gap into a signal and three noise terms. The signal grows like $n$ to the 1.4. I bound each noise term separately, and each grows like $n$ to the 1.2 at most. Chebyshev's inequality then gives a wrong-choice chance of at most $C$ over $n$ to the 0.4. The full draft is on my blog.''
+
+\smallskip
+{\small Status: a draft. A second AI and numerical tests checked the key steps. No expert has reviewed it yet.}
+\end{document}
